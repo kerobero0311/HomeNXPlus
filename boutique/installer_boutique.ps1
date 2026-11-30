@@ -119,22 +119,33 @@ foreach ($id in $Ids) {
                 'nro' { Copier-Fichier $f "switch/$($a.dossier)/$($asset.name)" $id }
                 'ovl' { Copier-Fichier $f "switch/.overlays/$($asset.name)" $id }
                 'zip' {
-                    $x = Join-Path $dir 'x'
+                    # On lit le zip entrée par entrée : les chemins viennent du zip, pas du dossier temporaire
+                    # (un TEMP en chemin court « RUNNER~1 » faussait les chemins sur GitHub Actions).
                     Add-Type -AssemblyName System.IO.Compression.FileSystem
-                    [IO.Compression.ZipFile]::ExtractToDirectory($f, $x)
-                    # racine de la carte : directe, sous un seul dossier (sdout/…), ou appli « à plat »
-                    $base = $x
-                    $carte = { param($d) @(Get-ChildItem $d -Directory -Force | Where-Object { $_.Name -in 'switch', 'atmosphere', 'config' }).Count -gt 0 }
-                    if (-not (& $carte $x)) {
-                        # racine de carte rangée un ou deux niveaux plus bas (sdout/, nx2/, nom-1.0/…)
-                        $sous = @(Get-ChildItem $x -Directory -Recurse -Depth 1 -Force | Where-Object { & $carte $_.FullName } | Sort-Object { $_.FullName.Length })
-                        if ($sous) { $base = $sous[0].FullName }
-                    }
-                    if (& $carte $base) {
-                        foreach ($g in Get-ChildItem $base -Recurse -File -Force) { Copier-Fichier $g.FullName $g.FullName.Substring($base.Length + 1) $id }
-                    } else {
-                        foreach ($g in Get-ChildItem $base -Recurse -File -Force) { Copier-Fichier $g.FullName ("switch/$($a.dossier)/" + $g.FullName.Substring($base.Length + 1)) $id }
-                    }
+                    $zip = [IO.Compression.ZipFile]::OpenRead($f)
+                    try {
+                        $entrees = @($zip.Entries | Where-Object { $_.Name })
+                        $noms = @($entrees | ForEach-Object { $_.FullName.Replace('\', '/') })
+                        # racine de la carte : directe, un ou deux niveaux plus bas (sdout/, nx2/, nom-1.0/…), ou appli « à plat »
+                        $prefixe = $null
+                        foreach ($n in $noms) {
+                            if ($n -match '^((?:[^/]+/){0,2}?)(switch|atmosphere|config)/') {
+                                if ($null -eq $prefixe -or $Matches[1].Length -lt $prefixe.Length) { $prefixe = $Matches[1] }
+                            }
+                        }
+                        $i = 0
+                        foreach ($e in $entrees) {
+                            $n = $e.FullName.Replace('\', '/')
+                            if ($null -ne $prefixe) {
+                                if (-not $n.StartsWith($prefixe)) { continue }   # README, variantes : ignorés
+                                $rel = $n.Substring($prefixe.Length)
+                            } else { $rel = "switch/$($a.dossier)/$n" }
+                            $t = Join-Path $dir ('e' + ($i++) + '.tmp')
+                            [IO.Compression.ZipFileExtensions]::ExtractToFile($e, $t, $true)
+                            Copier-Fichier $t $rel $id
+                            Remove-Item $t -Force
+                        }
+                    } finally { $zip.Dispose() }
                 }
             }
         }

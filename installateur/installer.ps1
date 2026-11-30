@@ -121,9 +121,20 @@ function Telecharger([string]$depot, [string]$motif, [string]$dossier) {
     return [pscustomobject]@{ Version = $rel.tag_name; Fichiers = $sortie }
 }
 function Deposer-Zip([string]$zip) {
+    # entrée par entrée : le chemin vient du zip lui-même, pas du dossier temporaire
+    # (sur certains PC, et sur GitHub Actions, TEMP est un chemin court « RUNNER~1 » qui faussait les chemins)
     Add-Type -AssemblyName System.IO.Compression.FileSystem
-    $x = "$zip.x"; [IO.Compression.ZipFile]::ExtractToDirectory($zip, $x)
-    foreach ($g in Get-ChildItem $x -Recurse -File -Force) { Copier $g.FullName $g.FullName.Substring($x.Length + 1) }
+    $a = [IO.Compression.ZipFile]::OpenRead($zip)
+    try {
+        $n = 0
+        foreach ($e in $a.Entries) {
+            if (-not $e.Name) { continue }   # entrée de dossier
+            $t = Join-Path (Split-Path $zip) ('e' + ($n++) + '.tmp')
+            [IO.Compression.ZipFileExtensions]::ExtractToFile($e, $t, $true)
+            Copier $t $e.FullName
+            Remove-Item $t -Force
+        }
+    } finally { $a.Dispose() }
 }
 $versions = @{}
 $catBase = Get-Content (Join-Path $PSScriptRoot 'base.json') -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -145,7 +156,7 @@ foreach ($id in $base) {
             'hekate' {
                 $t = Telecharger 'CTCaer/hekate' '^hekate_ctcaer_.*\.zip$' $dir
                 Deposer-Zip $t.Fichiers[0]
-                $bin = Get-ChildItem "$($t.Fichiers[0]).x" -Filter 'hekate_ctcaer_*.bin' -File | Select-Object -First 1
+                $bin = Get-ChildItem $sd -Filter 'hekate_ctcaer_*.bin' -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
                 if ($bin) { Copier $bin.FullName 'payload.bin'; Copier $bin.FullName 'bootloader/update.bin' }
                 $ini = Join-Path $sd 'bootloader\hekate_ipl.ini'
                 if (-not (Test-Path $ini)) { Copy-Item (Join-Path $PSScriptRoot 'modeles\hekate_ipl.ini') $ini; $copies++; $journal.Add('  hekate_ipl.ini de départ posé (menu : emuMMC, sysMMC, stock)') }
@@ -162,6 +173,14 @@ foreach ($id in $base) {
         }
         Dire "  $($copies - $avant) fichier(s) copié(s) ($($versions[$id]))" Green
     } catch { Dire "  ÉCHEC : $($_.Exception.Message)" Red; $versions[$id] = 'ECHEC' }
+}
+
+# contrôle final de la base : les fichiers indispensables doivent être là
+$indispensables = @{ atmosphere = @('atmosphere\package3', 'atmosphere\stratosphere.romfs', 'hbmenu.nro'); hekate = @('bootloader\hekate_ipl.ini', 'bootloader\sys\nyx.bin', 'payload.bin') }
+foreach ($id in $base) {
+    if (-not $indispensables.ContainsKey($id) -or $versions[$id] -eq 'ECHEC') { continue }
+    $manque = @($indispensables[$id] | Where-Object { -not (Test-Path (Join-Path $sd $_)) })
+    if ($manque) { Dire "  ÉCHEC $id : fichier(s) manquant(s) après installation : $($manque -join ', ')" Red; $versions[$id] = 'ECHEC' }
 }
 
 # ---------- 4. les applis
@@ -195,3 +214,4 @@ $echecs = @($versions.Values | Where-Object { $_ -eq 'ECHEC' }).Count
 if ($echecs -or $codeApplis) { Dire "Terminé avec des erreurs (voir $jf)." Yellow; exit 2 }
 Dire "Terminé. Journal : $jf" Green
 Dire 'Étape suivante : VERIFIER.bat, puis éjecte la carte proprement et suis docs/guides/demarrer.html (premier démarrage).' Green
+exit 0
