@@ -54,6 +54,7 @@ $etat = @{}
 if (Test-Path $etatFichier) { (Get-Content $etatFichier -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $etat[$_.Name] = $_.Value } }
 $bilan = @()
 $headers = @{ 'User-Agent' = 'HomeNXPlus-boutique'; 'Accept' = 'application/vnd.github+json' }
+if ($env:GITHUB_TOKEN) { $headers['Authorization'] = "Bearer $env:GITHUB_TOKEN" }   # évite la limite de 60 appels/h de l'API GitHub
 
 function Test-Autorise([string]$rel) {
     $r = $rel.Replace('\', '/')
@@ -70,7 +71,11 @@ function Test-Autorise([string]$rel) {
 
 function Copier-Fichier([string]$src, [string]$rel, [string]$id) {
     $rel = $rel.Replace('/', '\')
-    if (-not (Test-Autorise $rel)) { $script:bilan += "  refusé (hors des dossiers permis) : $rel"; return }
+    if (-not (Test-Autorise $rel)) {
+        # README, licences, variantes (nx2/…) livrés dans le zip : ignorés sans bruit ; le reste est signalé
+        if ($rel -match '^(bootloader|atmosphere|switch|config|emuMMC|Nintendo)\\') { $script:bilan += "  refusé (hors des dossiers permis) : $rel" }
+        return
+    }
     if ($rel -match '\\flags\\boot2\.flag$' -and -not ($Demarrage -or $parId[$id].demarrage)) {
         $script:bilan += "  module non démarré automatiquement : à allumer dans Ultrahand > Sysmodules"; return
     }

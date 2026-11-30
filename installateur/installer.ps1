@@ -84,6 +84,7 @@ if ((Demander "Installer sur $sd ? Tape OUI") -ne 'OUI') { Dire 'Annulé.'; exit
 
 # ---------- 3. la base
 $headers = @{ 'User-Agent' = 'HomeNXPlus-installateur'; 'Accept' = 'application/vnd.github+json' }
+if ($env:GITHUB_TOKEN) { $headers['Authorization'] = "Bearer $env:GITHUB_TOKEN" }   # évite la limite de 60 appels/h de l'API GitHub
 $tmp = Join-Path $env:TEMP ('hnp_install_' + (Get-Date -Format 'yyyyMMdd_HHmmss'))
 New-Item -ItemType Directory -Force $tmp | Out-Null
 $copies = 0

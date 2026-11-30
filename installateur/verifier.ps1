@@ -2,7 +2,7 @@
 #   VERIFIER.bat            ou   .\installateur\verifier.ps1 [-Lecteur E] [-Cible dossier]
 # Écrit rapports\verif_<date>.json, à ouvrir dans docs/tableau_de_bord.html.
 [CmdletBinding()]
-param([string]$Lecteur = '', [string]$Cible = '', [switch]$Silencieux)
+param([string]$Lecteur = '', [string]$Cible = '', [switch]$Silencieux, [switch]$ArchiverPlantages)
 $ErrorActionPreference = 'Continue'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $Racine = Split-Path -Parent $PSScriptRoot
@@ -125,4 +125,23 @@ $jdir = Join-Path $Racine 'rapports'; New-Item -ItemType Directory -Force $jdir 
 $jf = Join-Path $jdir ('verif_' + (Get-Date -Format 'yyyy-MM-dd_HHmm') + '.json')
 $rap | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 $jf
 if (-not $Silencieux) { Write-Host "Rapport : $jf (à ouvrir dans docs/tableau_de_bord.html)" -ForegroundColor Cyan }
+
+# --- option : ranger les rapports de plantage sur le PC (copie vérifiée, puis retrait de la carte)
+if ($ArchiverPlantages) {
+    $src = Join-Path $sd 'atmosphere\crash_reports'
+    $tous = @(Get-ChildItem $src -File -ErrorAction SilentlyContinue)
+    if (-not $tous) { Write-Host 'Aucun rapport de plantage à ranger.' -ForegroundColor Green }
+    else {
+        $dst = Join-Path $jdir ('plantages_' + (Get-Date -Format 'yyyy-MM-dd_HHmm'))
+        New-Item -ItemType Directory -Force $dst | Out-Null
+        $ok = 0; $ko = 0
+        foreach ($f in $tous) {
+            $c = Join-Path $dst $f.Name
+            Copy-Item $f.FullName $c -Force
+            if ((Get-FileHash $f.FullName).Hash -eq (Get-FileHash $c).Hash) { Remove-Item $f.FullName -Force; $ok++ } else { $ko++ }
+        }
+        Write-Host "$ok rapport(s) rangé(s) dans $dst ; $ko gardé(s) sur la carte (copie différente)." -ForegroundColor Green
+        Add-Content -Encoding UTF8 (Join-Path $sd 'VERSIONS.txt') ((Get-Date -Format 'yyyy-MM-dd HH:mm') + " : HomeNX+ : $ok rapport(s) de plantage rangé(s) sur le PC")
+    }
+}
 if (@($points | Where-Object etat -eq 'PROBLEME').Count) { exit 2 } else { exit 0 }

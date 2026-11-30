@@ -1,0 +1,62 @@
+name: Installateur HomeNX+
+
+on:
+  push:
+    branches: [master]
+    paths: ['installateur/**', 'boutique/**', 'docs/**', '*.bat', '.github/workflows/installateur.yml']
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'   # chaque lundi : vérifie que les releases officielles se téléchargent toujours
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Contrôle du contenu interdit
+        shell: powershell
+        run: .\installateur\controle_contenu.ps1
+
+      - name: Syntaxe des scripts
+        shell: powershell
+        run: |
+          $t = $null; $e = $null; $ko = 0
+          Get-ChildItem installateur\*.ps1, boutique\*.ps1 | ForEach-Object {
+            $null = [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$t, [ref]$e)
+            if ($e.Count) { $ko++; Write-Host "::error file=$($_.Name)::$($e[0].Message)" }
+          }
+          exit $ko
+
+      - name: Page installateur à jour
+        shell: powershell
+        run: |
+          .\installateur\generer_pages.ps1
+          git diff --exit-code -- docs/installateur.html
+          if ($LASTEXITCODE) { Write-Host '::error::docs/installateur.html pas regénérée : lance installateur\generer_pages.ps1'; exit 1 }
+
+      - name: Installation complète sur une fausse carte
+        shell: powershell
+        run: |
+          $sel = "$env:RUNNER_TEMP\selection.json"
+          $c = Get-Content boutique\catalogue.json -Raw -Encoding UTF8 | ConvertFrom-Json
+          $ids = @($c.applis | Where-Object { $_.type -ne 'local' -and $_.recommande } | ForEach-Object { $_.id })
+          @{ outil = 'HomeNX+'; version = 1; base = @('hekate', 'atmosphere', 'protection'); applis = $ids } | ConvertTo-Json | Set-Content $sel -Encoding UTF8
+          .\installateur\installer.ps1 -Selection $sel -Cible "$env:RUNNER_TEMP\sd" -SansConfirmation
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Bilan de santé de la fausse carte
+        shell: powershell
+        run: .\installateur\verifier.ps1 -Cible "$env:RUNNER_TEMP\sd"
+
+      - name: Mise à jour (rien ne doit casser)
+        shell: powershell
+        run: .\installateur\maj.ps1 -Cible "$env:RUNNER_TEMP\sd" -SansConfirmation

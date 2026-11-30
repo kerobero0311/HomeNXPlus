@@ -5,6 +5,42 @@ Liens : dépôt https://github.com/kerobero0311/HomeNXPlus · site https://kerob
 
 ---
 
+## NOUVEAU (30/11) : l'installateur « liste de courses »
+
+À publier **après** un test sur une vraie carte vierge. Liens :
+installateur https://kerobero0311.github.io/HomeNXPlus/installateur.html ·
+guide FR https://kerobero0311.github.io/HomeNXPlus/guides/demarrer.html ·
+guide EN https://kerobero0311.github.io/HomeNXPlus/guides/start-en.html
+
+### Reddit r/SwitchHacks (anglais ; règle du sous-forum : aucun lien ni question sur le piratage)
+**Title:** [Release] HomeNX+ installer — tick what you want, get a ready-to-boot SD card (Hekate + Atmosphère + homebrew, official releases only)
+
+**Post:**
+Setting up a Switch SD card means visiting a dozen GitHub pages, unzipping, merging folders and hoping nothing is in the wrong place. HomeNX+ does that part for you:
+
+1. Tick the base (Hekate, Atmosphère) and the apps you want on a web page → `selection.json`
+2. Run `INSTALLER.bat`: it downloads each item from its **official GitHub release**, checks size and SHA-256, unzips and places it, and never overwrites your own settings (hekate_ipl.ini, atmosphere/config, emuMMC)
+3. Run `VERIFIER.bat`: a read-only health report (FAT32, free space, Hekate entries, emuMMC, background modules, duplicate .nro, crash reports explained, wrong console clock)
+4. `MAJ.bat` updates everything later
+
+No firmware, keys, games or sigpatches — ever. A CI job checks the repo for that on every push. GPL-3.0. Windows only for now; guides in French and English.
+Feedback on other setups (modchips, Lite, OLED) very welcome.
+
+### X / Bluesky (court)
+Préparer une Switch homebrew sans fouiller 10 dépôts GitHub : tu coches, HomeNX+ télécharge Hekate, Atmosphère et tes applis depuis leurs pages officielles, range tout sur la SD et te fait un bilan de santé. Libre, gratuit, sans piratage. → [lien installateur]
+
+(EN) Set up a homebrew Switch SD card without visiting 10 GitHub repos: tick what you want, HomeNX+ downloads everything from official releases, places it and gives you a health report. Free, open source, no piracy. → [link]
+
+### YouTube (titre + description d'une vidéo de 3 min)
+**Titre :** Préparer sa carte SD Switch en 5 minutes (Hekate, Atmosphère, homebrews) — HomeNX+
+**Plan de la vidéo :** 0:00 le problème (10 dépôts à fouiller) · 0:20 la liste de courses · 1:00 INSTALLER.bat en direct · 2:00 VERIFIER.bat et le tableau de bord · 2:40 le premier démarrage · 2:55 liens.
+**Description :** reprendre le post Reddit en français + les 3 liens + « Aucun firmware, clé, jeu ni patch de signature n'est fourni. »
+
+### Discord (salon #annonces)
+🆕 **Installateur HomeNX+** : coche ta liste sur [lien], lance `HomeNX+.bat`, tout s'installe et se vérifie sur la carte. Bilan de santé avec explication des codes d'erreur (2347-0003, 2168-0001…). Dis-nous ce qui marche ou pas dans #aide-installation.
+
+---
+
 ## GBAtemp (forum, en anglais) : section « Switch – Homebrew Development and Emulators »
 
 **Titre :** HomeNX+ — a French HOME menu fork of HomeNX with Claude, a media page and an app shop

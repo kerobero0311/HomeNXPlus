@@ -15,6 +15,7 @@ vérifie chaque copie et te donne un bilan de santé. Site : **https://kerobero0
 
 | Script | Ce qu'il fait |
 |---|---|
+| **`HomeNX+.bat`** | Le menu unique : choisir, installer, vérifier, mettre à jour, ranger les rapports de plantage, ouvrir les guides. |
 | `INSTALLER.bat` | Hekate + Atmosphère officiels, protection réseau de l'emuMMC, applis cochées (releases GitHub officielles, taille et SHA-256 vérifiées). Ne formate jamais, n'écrase jamais tes réglages (`hekate_ipl.ini`, `atmosphere/config`, emuMMC), ne touche jamais au menu HOME. |
 | `VERIFIER.bat` | Bilan en lecture seule : format, espace, Hekate, Atmosphère, emuMMC, menu HOME, modules, doublons, plantages expliqués, horloge fausse. |
 | `MAJ.bat` | Relit ce qui a été installé (`config/homenxplus/selection.json`) et met tout à jour. |
