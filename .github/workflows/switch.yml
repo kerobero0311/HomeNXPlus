@@ -34,6 +34,13 @@ jobs:
           apt-get update
           apt-get -y install curl gcc g++ zip unzip zstd cmake python3
 
+      - name: libnx from source (same version as the local build)
+        run: |
+          # Atmosphere-libs and the menu need newer libnx than the released package (fsStorageForBatchRead…)
+          git clone --quiet https://github.com/switchbrew/libnx /tmp/libnx
+          git -C /tmp/libnx checkout --quiet 20cbcfd90567f7bf84df7725f27e345e2164fa6b
+          make -C /tmp/libnx -j"$(nproc)" install
+
       - name: Set xmake env
         run: echo "XMAKE_GLOBALDIR=${{ runner.workspace }}/xmake-global" >> "$GITHUB_ENV"
 
@@ -72,7 +79,7 @@ jobs:
       - name: Collect
         run: |
           mkdir -p out
-          cp build/cross/aarch64/release/HomeNX.nro out/
+          cp "build/cross/aarch64/release/HomeNX+.nro" out/HomeNXPlus.nro
           cp build/cross/aarch64/release/NXToggle.nro out/
           cp build/cross/aarch64/release/CardsNX.nro out/
 
@@ -89,7 +96,7 @@ jobs:
           (type gh >/dev/null 2>&1) || (apt-get -y install gh || (curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg -o /usr/share/keyrings/gh.gpg && echo "deb [signed-by=/usr/share/keyrings/gh.gpg] https://cli.github.com/packages stable main" > /etc/apt/sources.list.d/gh.list && apt-get update && apt-get -y install gh))
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           gh release view latest -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||             gh release create latest -R "$GITHUB_REPOSITORY" --title "HomeNX (latest build)" --notes "Built from master." || true
-          gh release upload latest out/HomeNX.nro out/NXToggle.nro -R "$GITHUB_REPOSITORY" --clobber
+          gh release upload latest out/HomeNXPlus.nro out/NXToggle.nro -R "$GITHUB_REPOSITORY" --clobber
           # CardsNX: its own release, the .nro replaced on every build.
           gh release view cardsnx -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create cardsnx -R "$GITHUB_REPOSITORY" --title "CardsNX" --latest=false --notes-file .github/cardsnx-release.md || true
@@ -105,7 +112,7 @@ jobs:
           (type gh >/dev/null 2>&1) || (apt-get -y install gh || (curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg -o /usr/share/keyrings/gh.gpg && echo "deb [signed-by=/usr/share/keyrings/gh.gpg] https://cli.github.com/packages stable main" > /etc/apt/sources.list.d/gh.list && apt-get update && apt-get -y install gh))
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           gh release view beta -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create beta -R "$GITHUB_REPOSITORY" --prerelease --latest=false --title "HomeNX beta" --notes "Test builds from before a release. They can break: use the latest release unless you are testing. Found a bug? Settings > About > Make a bug report." || true
-          gh release upload beta out/HomeNX.nro out/NXToggle.nro out/CardsNX.nro -R "$GITHUB_REPOSITORY" --clobber
+          gh release upload beta out/HomeNXPlus.nro out/NXToggle.nro out/CardsNX.nro -R "$GITHUB_REPOSITORY" --clobber
 
   frontend:
     runs-on: ubuntu-latest
@@ -129,6 +136,13 @@ jobs:
         run: |
           g++ -std=c++20 -I projects/common/include tools/test_achievement_packs.cpp -o /tmp/packs_test
           /tmp/packs_test
+
+      - name: libnx from source (same version as the local build)
+        run: |
+          # Atmosphere-libs and the menu need newer libnx than the released package (fsStorageForBatchRead…)
+          git clone --quiet https://github.com/switchbrew/libnx /tmp/libnx
+          git -C /tmp/libnx checkout --quiet 20cbcfd90567f7bf84df7725f27e345e2164fa6b
+          make -C /tmp/libnx -j"$(nproc)" install
 
       - name: Set xmake env
         run: echo "XMAKE_GLOBALDIR=${{ runner.workspace }}/xmake-global" >> "$GITHUB_ENV"
