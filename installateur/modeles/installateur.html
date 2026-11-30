@@ -33,12 +33,18 @@ input[type=search] { flex: 1 1 220px; font: 15px var(--body); background: var(--
 section.cat { display: grid; gap: 10px; }
 .cat p { margin: 0; color: var(--muted); font-size: 14px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
-label.item { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; cursor: pointer; }
-label.item:has(input:checked) { border-color: var(--teal); background: #12221f; }
-label.item input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--teal); }
-label.item b { font-weight: 700; }
-label.item span { grid-column: 2; color: var(--muted); font-size: 13.5px; }
-label.item small { grid-column: 2; font: 12px var(--mono); color: var(--muted); }
+div.item { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; align-content: start; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+div.item:has(input:checked) { border-color: var(--teal); background: #12221f; }
+div.item label { display: contents; cursor: pointer; }
+div.item input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--teal); cursor: pointer; }
+div.item b { font-weight: 700; cursor: pointer; }
+div.item > span, div.item > small, div.item > details { grid-column: 2; }
+div.item > span { color: var(--muted); font-size: 13.5px; }
+div.item > small { font: 12px var(--mono); color: var(--muted); }
+details summary { cursor: pointer; color: var(--teal); font-size: 13px; font-weight: 600; }
+details p { margin: 8px 0 6px; font-size: 13.5px; color: var(--ink); }
+details dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; font-size: 12.5px; }
+details dt { color: var(--muted); } details dd { margin: 0; overflow-wrap: anywhere; }
 .tag { font: 600 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--amber); margin-left: 6px; }
 .panier { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(11,13,18,.96); border-top: 1px solid var(--line); padding: 12px max(16px, env(safe-area-inset-left, 0px)); backdrop-filter: blur(6px); }
 .panier .in { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
@@ -56,7 +62,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   <header>
     <div class="eyebrow">HomeNX+ · installateur</div>
     <h1>Ta Switch, <b>comme une liste de courses</b></h1>
-    <p class="lead">Coche ce que tu veux sur ta carte SD. Tu télécharges un petit fichier <code>selection.json</code>, puis <code>INSTALLER.bat</code> télécharge chaque élément depuis sa page officielle, le décompresse, le range au bon endroit et vérifie la copie.</p>
+    <p class="lead">Coche ce que tu veux sur ta carte SD. Une fois la carte prête, chaque appli marche directement sur la Switch, sans PC. Tu télécharges un petit fichier <code>selection.json</code>, puis <code>INSTALLER.bat</code> télécharge chaque élément depuis sa page officielle, le décompresse, le range au bon endroit et vérifie la copie.</p>
   </header>
 
   <ol class="steps">
@@ -78,7 +84,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 
   <div id="listes"></div>
 
-  <footer>HomeNX+ — logiciel libre (GPL-3.0), d'après HomeNX (ad3333m) et SwitchU (PoloNX). Chaque appli garde sa licence et son auteur : voir CREDITS.md. Catalogue du <span id="vcat"></span>.</footer>
+  <footer>HomeNX+ — logiciel libre (GPL-3.0), d'après HomeNX (ad3333m) et SwitchU (PoloNX). Chaque appli garde sa licence et son auteur : voir les <a href="credits.html">crédits et remerciements</a>. Catalogue du <span id="vcat"></span>.</footer>
 </div>
 
 <div class="panier" role="region" aria-label="Ta liste">
@@ -93,22 +99,35 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 
 <script>
 const DONNEES = /*__DONNEES__*/null;
-const ESSENTIEL = ['jksv', 'nxshell', 'sphaira', 'aio', 'ovlloader', 'ultrahand', 'statusmon', 'quickntp', 'sysclk', 'ftpd'];
+const ESSENTIEL = ['jksv', 'nxshell', 'sphaira', 'aio', 'ovlloader', 'ultrahand', 'statusmon', 'quickntp', 'sysclk', 'ovlsysmodules', 'tegraexplorer'];
 const CLE = 'hnp_installateur_v1';
 const etat = JSON.parse(localStorage.getItem(CLE) || 'null') || {
   base: DONNEES.base.filter(b => b.obligatoire || b.recommande).map(b => b.id),
   applis: DONNEES.applis.filter(a => a.recommande).map(a => a.id)
 };
+// un panier enregistré peut contenir des applis retirées du catalogue : on les enlève
+etat.base = etat.base.filter(id => DONNEES.base.some(b => b.id === id));
+etat.applis = etat.applis.filter(id => DONNEES.applis.some(a => a.id === id));
 const sauver = () => { localStorage.setItem(CLE, JSON.stringify(etat)); resume(); };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function carte(item, groupe) {
   const coche = etat[groupe].includes(item.id) ? 'checked' : '';
   const tag = item.obligatoire ? '<span class="tag">base</span>' : item.recommande ? '<span class="tag">conseillé</span>' : '';
-  const src = item.depot ? `<small>${esc(item.depot)} · ${esc(item.licence || '')}</small>` : `<small>${esc(item.licence || '')}</small>`;
-  return `<label class="item" data-txt="${esc((item.nom + ' ' + item.texte + ' ' + (item.depot || '')).toLowerCase())}">
-    <input type="checkbox" data-g="${groupe}" value="${esc(item.id)}" ${coche}>
-    <b>${esc(item.nom)}${tag}</b><span>${esc(item.texte)}</span>${src}</label>`;
+  const lien = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t || u.replace(/^https?:\/\//, ''))}</a>` : '';
+  const src = `<small>${item.auteur ? 'par ' + esc(item.auteur) + ' · ' : ''}${esc(item.licence || '')}</small>`;
+  const fiche = item.presentation || item.lien ? `<details><summary>Présentation, auteur et liens</summary>
+    ${item.presentation ? `<p>${esc(item.presentation)}</p>` : ''}<dl>
+    ${item.lancement ? `<dt>Sur la Switch</dt><dd>${esc(item.lancement)}</dd>` : ''}
+    ${item.besoin ? `<dt>Il faut</dt><dd>${esc(item.besoin)}</dd>` : ''}
+    ${item.auteur ? `<dt>Auteur</dt><dd>${item.auteur_lien ? lien(item.auteur_lien, item.auteur) : esc(item.auteur)}</dd>` : ''}
+    ${item.lien ? `<dt>Code source</dt><dd>${lien(item.lien)}</dd>` : ''}
+    ${item.lien && item.depot ? `<dt>Fichiers d'origine</dt><dd>${lien(item.lien + '/releases/latest', 'dernière version officielle')}</dd>` : ''}
+    ${item.site ? `<dt>Site</dt><dd>${lien(item.site)}</dd>` : ''}
+    ${item.licence ? `<dt>Licence</dt><dd>${esc(item.licence)}</dd>` : ''}</dl></details>` : '';
+  return `<div class="item" data-txt="${esc((item.nom + ' ' + item.texte + ' ' + (item.auteur || '') + ' ' + (item.depot || '')).toLowerCase())}">
+    <label><input type="checkbox" data-g="${groupe}" value="${esc(item.id)}" ${coche}>
+    <b>${esc(item.nom)}${tag}</b></label><span>${esc(item.texte)}</span>${src}${fiche}</div>`;
 }
 function dessiner() {
   let h = `<section class="cat"><h2>La base</h2><p>Obligatoire sur une carte neuve : le menu de démarrage et le firmware personnalisé.</p><div class="grid">${DONNEES.base.map(b => carte(b, 'base')).join('')}</div></section>`;
@@ -141,8 +160,8 @@ document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('clic
 }));
 document.getElementById('q').addEventListener('input', e => {
   const q = e.target.value.trim().toLowerCase();
-  document.querySelectorAll('label.item').forEach(l => l.classList.toggle('hidden', q && !l.dataset.txt.includes(q)));
-  document.querySelectorAll('section.cat').forEach(s => s.classList.toggle('hidden', !s.querySelector('label.item:not(.hidden)')));
+  document.querySelectorAll('div.item').forEach(l => l.classList.toggle('hidden', q && !l.dataset.txt.includes(q)));
+  document.querySelectorAll('section.cat').forEach(s => s.classList.toggle('hidden', !s.querySelector('div.item:not(.hidden)')));
 });
 document.getElementById('dl').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(selection(), null, 2)], { type: 'application/json' });

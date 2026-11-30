@@ -1,30 +1,46 @@
 {
-  "version": "2026-11-30",
-  "note": "Base d'une Switch homebrew : uniquement des projets officiels et légaux, téléchargés depuis leurs releases GitHub. Aucun firmware, clé, jeu ni patch de signature.",
-  "base": [
-    {
-      "id": "hekate",
-      "nom": "Hekate (CTCaer)",
-      "texte": "Le menu de démarrage : choisir emuMMC, sysMMC, Linux ; sauvegarder la NAND ; créer l'emuMMC ; monter la carte en USB.",
-      "depot": "CTCaer/hekate",
-      "licence": "GPL-2.0",
-      "obligatoire": true
-    },
-    {
-      "id": "atmosphere",
-      "nom": "Atmosphère (officiel)",
-      "texte": "Le firmware personnalisé : lance les homebrews, les mods, les triches et les overlays. Inclut le menu homebrew (hbmenu) et fusee.bin.",
-      "depot": "Atmosphere-NX/Atmosphere",
-      "licence": "GPL-2.0",
-      "obligatoire": true
-    },
-    {
-      "id": "protection",
-      "nom": "Protection réseau de l'emuMMC",
-      "texte": "Bloque les serveurs Nintendo depuis l'emuMMC (atmosphere/hosts/emummc.txt) et masque le numéro de série (exosphere.ini). Effet secondaire : l'heure ne se règle plus seule ; ajoute QuickNTP pour la régler.",
-      "depot": "",
-      "licence": "modèle HomeNX+",
-      "recommande": true
-    }
-  ]
+    "version":  "2026-11-30",
+    "note":  "Base d\u0027une Switch homebrew : uniquement des projets officiels et légaux, téléchargés depuis leurs releases GitHub. Aucun firmware, clé, jeu ni patch de signature.",
+    "base":  [
+                 {
+                     "id":  "hekate",
+                     "nom":  "Hekate (CTCaer)",
+                     "texte":  "Le menu de démarrage : choisir emuMMC, sysMMC, Linux ; sauvegarder la NAND ; créer l\u0027emuMMC ; monter la carte en USB.",
+                     "depot":  "CTCaer/hekate",
+                     "licence":  "GPL-2.0",
+                     "obligatoire":  true,
+                     "lien":  "https://github.com/CTCaer/hekate",
+                     "besoin":  "Rien",
+                     "presentation":  "Le premier écran au démarrage. Il permet de choisir entre emuMMC, sysMMC et Linux, et fait tout le travail de fond sur la Switch elle-même : sauvegarde de la NAND (Outils \u003e Sauvegarde), création de l\u0027emuMMC, vérification de la carte et accès à la carte SD en USB depuis la console.",
+                     "auteur":  "CTCaer",
+                     "lancement":  "Au démarrage de la console (payload.bin)",
+                     "auteur_lien":  "https://github.com/CTCaer"
+                 },
+                 {
+                     "id":  "atmosphere",
+                     "nom":  "Atmosphère (officiel)",
+                     "texte":  "Le firmware personnalisé : lance les homebrews, les mods, les triches et les overlays. Inclut le menu homebrew (hbmenu) et fusee.bin.",
+                     "depot":  "Atmosphere-NX/Atmosphere",
+                     "licence":  "GPL-2.0",
+                     "obligatoire":  true,
+                     "lien":  "https://github.com/Atmosphere-NX/Atmosphere",
+                     "besoin":  "Rien",
+                     "presentation":  "Le firmware personnalisé : il lance les homebrews, les mods de jeux, les codes de triche et les overlays. Il contient aussi le menu homebrew et Daybreak, l\u0027outil qui met à jour le système directement sur la Switch.",
+                     "auteur":  "SciresM et l\u0027équipe Atmosphère-NX",
+                     "lancement":  "Hekate \u003e Lancer \u003e Atmosphère",
+                     "auteur_lien":  "https://github.com/Atmosphere-NX"
+                 },
+                 {
+                     "id":  "protection",
+                     "nom":  "Protection réseau de l\u0027emuMMC",
+                     "texte":  "Bloque les serveurs Nintendo depuis l\u0027emuMMC (atmosphere/hosts/emummc.txt) et masque le numéro de série (exosphere.ini). Effet secondaire : l\u0027heure ne se règle plus seule ; ajoute QuickNTP pour la régler.",
+                     "depot":  "",
+                     "licence":  "modèle HomeNX+",
+                     "recommande":  true,
+                     "presentation":  "Deux petits fichiers de réglage : l\u0027un empêche l\u0027emuMMC de parler aux serveurs de Nintendo, l\u0027autre masque le numéro de série de la console. Rien n\u0027est installé en plus.",
+                     "auteur":  "HomeNX+",
+                     "besoin":  "Rien",
+                     "lancement":  "Automatique avec Atmosphère"
+                 }
+             ]
 }

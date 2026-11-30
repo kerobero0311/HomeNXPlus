@@ -93,7 +93,7 @@ footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line)
     <a href="#medias"><span>05</span>Films, séries, musique</a>
     <a href="#jeux"><span>06</span>Jeux et émulation</a>
     <a href="#enjeu"><span>07</span>Pendant une partie : les overlays</a>
-    <a href="#pc"><span>08</span>Le compagnon PC</a>
+    <a href="#autonome"><span>08</span>Sans PC</a>
     <a href="#linux"><span>09</span>Linux (Kubuntu)</a>
     <a href="#secours"><span>10</span>En cas de problème</a>
     <a href="#entretien"><span>11</span>Entretien et mises à jour</a>
@@ -170,20 +170,15 @@ footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line)
     <div class="tablewrap"><table>
       <thead><tr><th>Appli</th><th>À quoi elle sert</th></tr></thead>
       <tbody>
-        <tr><td>SwitchWave</td><td>Tes films (jusqu'à la 4K) depuis le PC, un disque réseau ou une clé USB.</td></tr>
-        <tr><td>GMCA</td><td>Plex, Jellyfin, Emby et Stremio dans une seule appli.</td></tr>
-        <tr><td>Switchfin</td><td>Jellyfin.</td></tr>
+        <tr><td>SwitchWave</td><td>Tes films (jusqu'à la 4K) depuis la carte SD ou une clé USB.</td></tr>
+        <tr><td>GMCA</td><td>Stremio (avec Internet seul), Plex, Jellyfin et Emby dans une seule appli.</td></tr>
         <tr><td>Switch-NewPipe</td><td>YouTube, sans compte ni pub.</td></tr>
         <tr><td>TsVitch</td><td>Chaînes de télé gratuites (IPTV).</td></tr>
         <tr><td>NXMilk</td><td>Ta musique, avec des animations.</td></tr>
         <tr><td>Discord</td><td>Le Discord intégré à HomeNX (aussi sur <kbd>L</kbd>).</td></tr>
-        <tr><td>Netflix, Disney+, Prime Video, Spotify</td><td>Par le PC : un appui réveille le PC, il ouvre le site, puis Moonlight l'affiche sur la Switch.</td></tr>
-        <tr><td>Jeux du PC</td><td>Réveille le PC, puis Moonlight.</td></tr>
       </tbody>
     </table></div>
-    <h3>Pourquoi Netflix passe par le PC</h3>
-    <p>Ces services n'ont pas d'appli Switch et le navigateur de la console ne gère pas leur protection anti-copie. À préparer une fois sur le PC : Sunshine (ou GeForce Experience) pour Moonlight, Moonlight jumelé avec la Switch, le compagnon PC lancé (chapitre 08) et une connexion à chaque site dans le navigateur.</p>
-    <div class="tip">Image noire dans Moonlight ? Dans le navigateur du PC, désactive l'accélération matérielle (Paramètres &gt; Système).</div>
+    <div class="tip">Tout fonctionne directement sur la Switch : il suffit de la carte SD, d'une clé USB ou d'Internet. Aucun PC n'est nécessaire.</div>
   </section>
 
   <section id="jeux">
@@ -192,7 +187,6 @@ footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line)
       <li><b>Jeux Switch</b> : page Jeux du menu HOME.</li>
       <li><b>tico</b> : Wii, GameCube et consoles rétro (NES à N64, Game Boy, GBA). Les jeux Wii de plus de 4 Go sont en RVZ.</li>
       <li><b>Cemu</b> : jeux Wii U.</li>
-      <li><b>Moonlight</b> : les jeux du PC sur la Switch.</li>
     </ul>
     <p>Ta liste complète, avec ce qui est installé, téléchargé ou à télécharger : <b>Ma Ludothèque</b>.</p>
   </section>
@@ -204,22 +198,21 @@ footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line)
       <li><b>HomeNX+</b> : notes et checklist du jeu en cours (à cocher), scènes rapides, batterie.</li>
       <li><b>sys-clk</b> : fréquences. <b>Fizeau</b> : couleurs de l'écran. <b>FPSLocker</b> : images par seconde.</li>
       <li><b>Status Monitor</b> : température, batterie, charge. <b>EdiZon</b> : codes de triche.</li>
-      <li><b>Sysmodules</b> : allumer ou couper un module (ftpd, ChargeCap, key2con…).</li>
+      <li><b>Sysmodules</b> : allumer ou couper un module (ChargeCap, key2con…).</li>
     </ul>
   </section>
 
-  <section id="pc">
-    <h2><span>08</span>Le compagnon PC</h2>
-    <p>Un petit programme sur le PC, sur le réseau de la maison seulement, protégé par un jeton.</p>
-    <ol>
-      <li>Lance-le : <code>HomeNXPlus\pc_agent\lancer_pc_agent.ps1</code>.</li>
-      <li>La première fois, carte SD dans le PC, lance <code>outils\installer_sur_sd.ps1</code> : il relie la Switch au PC.</li>
-    </ol>
+  <section id="autonome">
+    <h2><span>08</span>Tout sur la Switch, sans PC</h2>
+    <p>Une fois la carte prête, la Switch se débrouille seule. Le PC ne sert qu'à préparer la carte la première fois.</p>
     <ul>
-      <li><b>Réveiller le PC</b> à distance (Wake-on-LAN activé dans le BIOS du PC).</li>
-      <li><b>Copier tes saves et tes captures</b> dans <code>Documents\Switch_Sauvegardes\&lt;date&gt;</code>.</li>
-      <li><b>Boîte aux lettres</b> : des messages entre la Switch et le PC.</li>
-      <li><b>Netflix et co</b> : ouverts sur le PC à la demande de la Switch (liste fermée de 4 sites).</li>
+      <li><b>Sauvegarder tes parties</b> : JKSV, copies rangées sur la carte SD.</li>
+      <li><b>Ranger la carte</b> : NX-Shell ou le gestionnaire de fichiers de sphaira.</li>
+      <li><b>Mettre à jour</b> Atmosphère, Hekate et les applis : AIO Switch Updater ou sphaira, avec Internet.</li>
+      <li><b>Nouvelles applis</b> : le magasin Homebrew App Store ou celui de sphaira.</li>
+      <li><b>Remettre l'heure</b> : QuickNTP dans Ultrahand.</li>
+      <li><b>Sauvegarder la NAND</b> et créer l'emuMMC : dans Hekate (Outils).</li>
+      <li><b>Dépanner</b> si Atmosphère ne démarre plus : TegraExplorer, depuis Hekate &gt; Payloads.</li>
     </ul>
   </section>
 
@@ -255,10 +248,10 @@ footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line)
       <li><b>Ajouter des applis</b> : ouvre la <a href="boutique.html">Boutique</a>, coche, télécharge ta liste, puis carte SD dans le PC : <code>.\boutique\installer_boutique.ps1 -Liste ma_liste_switch.json</code>.</li>
       <li><b>Tout en une passe</b> : carte SD dans l'Ally, double-clic sur <b>« Switch - Tout mettre a jour »</b> (Bureau). Il vérifie la console, compile si besoin, installe HomeNX+ et les documents, récupère journaux, captures et rushes, puis affiche un bilan.</li>
       <li><b>Installer une nouvelle version de HomeNX+</b> : carte SD dans le PC, <code>outils\installer_sur_sd.ps1</code>. Chaque changement est noté dans <code>VERSIONS.txt</code> à la racine de la carte.</li>
-      <li><b>Sauvegardes des jeux</b> : JKSV, ou la copie vers le PC (chapitre 08).</li>
+      <li><b>Sauvegardes des jeux</b> : JKSV, directement sur la carte SD.</li>
       <li><b>Firmware</b> : ne le mets jamais à jour sans une version d'Atmosphère qui le gère.</li>
       <li><b>En ligne</b> : 90DNS bloque les serveurs Nintendo. Ne les débloque pas, ni l'eShop.</li>
-      <li><b>Filmer l'écran</b> (menu HOME compris) : <b>Switch Frame Tap</b> envoie l'image au PC ; <code>SwitchFrameTap.exe</code> enregistre en MP4 (<kbd>R</kbd>). Coupe-le ensuite dans Ultrahand &gt; Sysmodules.</li>
+      <li><b>Filmer l'écran</b> : maintiens le bouton Capture pour enregistrer les 30 dernières secondes d'un jeu dans l'Album.</li>
       <li><b>Place</b> : environ 13 Go libres sur 512 Go. HomeNX+ et ses outils tiennent en moins de 60 Mo.</li>
     </ul>
   </section>

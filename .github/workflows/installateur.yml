@@ -3,7 +3,7 @@ name: Installateur HomeNX+
 on:
   push:
     branches: [master]
-    paths: ['installateur/**', 'boutique/**', 'docs/**', '*.bat', '.github/workflows/installateur.yml']
+    paths: ['installateur/**', 'boutique/**', 'docs/**', '*.bat', 'CREDITS.md', '.github/workflows/installateur.yml']
   pull_request:
   schedule:
     - cron: '0 6 * * 1'   # chaque lundi : vérifie que les releases officielles se téléchargent toujours
@@ -40,8 +40,9 @@ jobs:
         shell: powershell
         run: |
           .\installateur\generer_pages.ps1
-          git diff --exit-code -- docs/installateur.html
-          if ($LASTEXITCODE) { Write-Host '::error::docs/installateur.html pas regénérée : lance installateur\generer_pages.ps1'; exit 1 }
+          if ($LASTEXITCODE) { exit 1 }
+          git diff --exit-code -- docs/installateur.html docs/credits.html CREDITS.md
+          if ($LASTEXITCODE) { Write-Host '::error::pages pas regénérées : lance installateur\generer_pages.ps1'; exit 1 }
 
       - name: Installation complète sur une fausse carte
         shell: powershell

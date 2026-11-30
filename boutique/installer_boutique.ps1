@@ -61,6 +61,7 @@ function Test-Autorise([string]$rel) {
     if ($r -match '(^|/)\.\.(/|$)' -or $r -match '^/') { return $false }
     if ($r -match '^atmosphere/contents/0100000000001000/') { return $false }      # menu HOME : jamais
     if ($r -match '^switch/') { return $true }
+    if ($r -match '^bootloader/payloads/[^/]+\.bin$') { return $true }          # payloads de dépannage lancés depuis Hekate
     if ($r -match '^config/[^/]+/') { return $r -notmatch '^config/(sys-patch|homenxplus/api_key)' }
     if ($r -match '^config/[^/]+\.(ini|json|txt)$') { return $true }   # réglage posé directement dans config/
     if ($r -match '^atmosphere/contents/[0-9A-Fa-f]{16}/') { return $true }
@@ -118,6 +119,7 @@ foreach ($id in $Ids) {
             switch ($a.type) {
                 'nro' { Copier-Fichier $f "switch/$($a.dossier)/$($asset.name)" $id }
                 'ovl' { Copier-Fichier $f "switch/.overlays/$($asset.name)" $id }
+                'payload' { Copier-Fichier $f "bootloader/payloads/$($asset.name)" $id }
                 'zip' {
                     # On lit le zip entrée par entrée : les chemins viennent du zip, pas du dossier temporaire
                     # (un TEMP en chemin court « RUNNER~1 » faussait les chemins sur GitHub Actions).

@@ -56,30 +56,36 @@ section.rayon { display: grid; gap: 10px; }
 h2 { font: 600 19px var(--display); margin: 6px 0 0; }
 .rtext { margin: 0; color: var(--muted); font-size: 14px; max-width: 70ch; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-label.card { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 6px; background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; min-width: 0; transition: border-color .12s, transform .12s; }
-label.card:hover { transform: translateY(-1px); border-color: var(--muted); }
-label.card.on { border-color: var(--ok); background: linear-gradient(0deg, var(--ok-soft), var(--panel) 70%); }
-label.card input { position: absolute; top: 14px; right: 14px; width: 20px; height: 20px; accent-color: var(--ok); }
+.card { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; gap: 6px; background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; min-width: 0; transition: border-color .12s, transform .12s; }
+.card:hover { transform: translateY(-1px); border-color: var(--muted); }
+.card.on { border-color: var(--ok); background: linear-gradient(0deg, var(--ok-soft), var(--panel) 70%); }
+.card input { position: absolute; top: 14px; right: 14px; width: 20px; height: 20px; accent-color: var(--ok); }
 .cname { font-weight: 700; font-size: 16px; padding-right: 30px; }
 .ctext { color: var(--muted); font-size: 13.5px; }
 .badges { display: flex; flex-wrap: wrap; gap: 5px; }
 .badge { font: 600 10.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; border-radius: 99px; padding: 2px 8px; background: var(--chip); color: var(--muted); }
 .badge.reco { background: var(--accent); color: var(--accent-ink); }
 .badge.mod { background: var(--warn-soft); color: var(--warn); }
-label.card:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .how { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 8px; }
 .how ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
 code { font: .88em var(--mono); background: var(--chip); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere; }
 .foot { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 12px; }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { label.card { transition: none; } label.card:hover { transform: none; } }
+.card .cname { cursor: pointer; }
+.card details summary { cursor: pointer; color: var(--accent); font-size: 13px; font-weight: 700; }
+.card details p { margin: 8px 0 6px; font-size: 13.5px; }
+.card details dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; font-size: 12.5px; }
+.card details dt { color: var(--muted); } .card details dd { margin: 0; overflow-wrap: anywhere; }
+.card details a { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 </style>
 
 <div class="wrap">
   <header>
     <div class="eyebrow">Boutique HomeNX+ · applis libres pour Switch modifiée</div>
     <h1>Coche, et c'est installé.</h1>
-    <p class="lead">Choisis tes applis comme dans un magasin. Ta liste s'enregistre ; ensuite, carte SD dans le PC, l'installeur télécharge chaque appli depuis sa page officielle et la range au bon endroit.</p>
+    <p class="lead">Choisis tes applis comme dans un magasin. Ta liste s'enregistre ; ensuite, carte SD dans le PC, l'installeur télécharge chaque appli depuis sa page officielle et la range au bon endroit. Ensuite, chaque appli marche directement sur la Switch, sans PC.</p>
   </header>
 
   <div class="bar">
@@ -111,7 +117,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     <p class="rtext">L'installeur ne touche jamais au menu HOME, à Hekate ni aux réglages d'Atmosphère, et n'écrase rien de ce qui est déjà sur la carte.</p>
   </section>
 
-  <p class="foot">Toutes ces applis sont libres et viennent de leur page GitHub officielle. Aucune clé, aucun firmware, aucun jeu, aucun installeur de jeux n'est proposé. Il faut une Switch déjà modifiée (Atmosphère).</p>
+  <p class="foot">Toutes ces applis sont libres et viennent de leur page GitHub officielle. Aucune clé, aucun firmware, aucun jeu, aucun installeur de jeux n'est proposé. Il faut une Switch déjà modifiée (Atmosphère). Merci à tous les auteurs : voir les <a href="credits.html">crédits et remerciements</a>.</p>
 </div>
 
 <script>
@@ -133,24 +139,37 @@ function render() {
   const root = document.getElementById('rayonsListe'); root.textContent = '';
   for (const c of CAT.categories) {
     if (rayon !== 'tout' && rayon !== c.id) continue;
-    const apps = CAT.applis.filter(a => a.cat === c.id && (!q || norm(a.nom + ' ' + a.texte).includes(q)));
+    const apps = CAT.applis.filter(a => a.cat === c.id && (!q || norm(a.nom + ' ' + a.texte + ' ' + (a.auteur || '')).includes(q)));
     if (!apps.length) continue;
     const sec = document.createElement('section'); sec.className = 'rayon';
     const h = document.createElement('h2'); h.textContent = c.nom;
     const p = document.createElement('p'); p.className = 'rtext'; p.textContent = c.texte;
     const grid = document.createElement('div'); grid.className = 'grid';
     for (const a of apps) {
-      const lab = document.createElement('label'); lab.className = 'card' + (pick.has(a.id) ? ' on' : '');
+      const lab = document.createElement('div'); lab.className = 'card' + (pick.has(a.id) ? ' on' : '');
       const cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'app-' + a.id; cb.checked = pick.has(a.id);
       cb.onchange = () => { cb.checked ? pick.add(a.id) : pick.delete(a.id); lab.classList.toggle('on', cb.checked); summary(); queueSave(); };
-      const n = document.createElement('div'); n.className = 'cname'; n.textContent = a.nom;
+      const n = document.createElement('label'); n.className = 'cname'; n.htmlFor = cb.id; n.textContent = a.nom;
       const t = document.createElement('div'); t.className = 'ctext'; t.textContent = a.texte;
       const bd = document.createElement('div'); bd.className = 'badges';
       const add = (txt, cl) => { const s = document.createElement('span'); s.className = 'badge' + (cl ? ' ' + cl : ''); s.textContent = txt; bd.append(s); };
       if (a.recommande) add('Recommandé', 'reco');
       if (a.module) add('En arrière-plan', 'mod');
       add(a.depot === 'local' ? 'HomeNX+' : a.licence);
-      lab.append(cb, n, t, bd); grid.append(lab);
+      lab.append(cb, n, t, bd);
+      if (a.presentation || a.lien) {
+        const d = document.createElement('details'); const s = document.createElement('summary'); s.textContent = 'Présentation, auteur et liens'; d.append(s);
+        if (a.presentation) { const pp = document.createElement('p'); pp.textContent = a.presentation; d.append(pp); }
+        const dl = document.createElement('dl');
+        const ligne = (k, v, url) => { if (!v) return; const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd');
+          if (url) { const l = document.createElement('a'); l.href = url; l.target = '_blank'; l.rel = 'noopener'; l.textContent = v; dd.append(l); } else dd.textContent = v; dl.append(dt, dd); };
+        ligne('Sur la Switch', a.lancement); ligne('Il faut', a.besoin);
+        ligne('Auteur', a.auteur, a.auteur_lien); ligne('Code source', a.lien && a.lien.replace(/^https:\/\//, ''), a.lien);
+        ligne("Fichiers d'origine", a.lien && 'dernière version officielle', a.lien && a.lien + '/releases/latest');
+        ligne('Site', a.site && a.site.replace(/^https?:\/\//, ''), a.site); ligne('Licence', a.licence);
+        d.append(dl); lab.append(d);
+      }
+      grid.append(lab);
     }
     sec.append(h, p, grid); root.append(sec);
   }

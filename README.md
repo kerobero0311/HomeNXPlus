@@ -20,13 +20,24 @@ vérifie chaque copie et te donne un bilan de santé. Site : **https://kerobero0
 | `VERIFIER.bat` | Bilan en lecture seule : format, espace, Hekate, Atmosphère, emuMMC, menu HOME, modules, doublons, plantages expliqués, horloge fausse. |
 | `MAJ.bat` | Relit ce qui a été installé (`config/homenxplus/selection.json`) et met tout à jour. |
 
+**Tout marche sur la Switch.** Le PC sert seulement à préparer la carte la première fois. Chaque appli
+proposée fonctionne ensuite directement sur la console (carte SD, clé USB ou Internet), sans programme sur le PC.
+Sauvegardes, fichiers, mises à jour, heure, sauvegarde NAND et dépannage se font aussi sur la Switch.
+
+**Chaque appli a sa fiche** (à quoi elle sert, comment la lancer, ce qu'il faut, auteur, code source, fichiers
+officiels, licence) sur [l'installateur](https://kerobero0311.github.io/HomeNXPlus/installateur.html).
+Merci à tous les auteurs : [crédits et remerciements](https://kerobero0311.github.io/HomeNXPlus/credits.html)
+et `CREDITS.md`.
+
 **Jamais fourni ni téléchargé :** firmware, clés, jeux, ROM, patchs de signature, installeurs de jeux.
 Contrôle automatique avant chaque publication : `installateur/controle_contenu.ps1`.
 
 **In English:** HomeNX+ lets anyone set up a homebrew Switch from scratch: tick what you want on
 `docs/installateur.html`, run `INSTALLER.bat` (downloads Hekate, Atmosphère and homebrew apps from their
 official GitHub releases, unpacks, places and verifies them), then `VERIFIER.bat` for a health report.
-Guides in French. Never includes or downloads firmware, keys, games or signature patches.
+Every app runs on the Switch itself, no PC needed after setup. Guides in French and
+[English](https://kerobero0311.github.io/HomeNXPlus/guides/start-en.html); all authors are credited on the
+[credits page](https://kerobero0311.github.io/HomeNXPlus/credits.html). Never includes or downloads firmware, keys, games or signature patches.
 
 ---
 
