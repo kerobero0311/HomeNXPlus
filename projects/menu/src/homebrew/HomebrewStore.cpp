@@ -57,9 +57,11 @@ bool readHomebrew(const std::string& path, HomebrewApp& app, bool withIcon) {
             NacpLanguageEntry* entry = nullptr;
             if (R_FAILED(nacpGetLanguageEntry(nacp.get(), &entry)) || !entry || !entry->name[0]) {
                 entry = nullptr;
-                // libnx >= 4.12 : les titres sont dans lang_data (format 21.0.0+)
-                for (auto& lang : nacp->lang_data.lang)
-                    if (lang.name[0]) { entry = &lang; break; }
+                // Les 16 titres sont au début du NACP. On les lit par position : le champ
+                // s'appelle lang ou lang_data selon la version de libnx (voir control_cache.hpp).
+                auto* langs = reinterpret_cast<NacpLanguageEntry*>(nacp.get());
+                for (size_t i = 0; i < 16; i++)
+                    if (langs[i].name[0]) { entry = &langs[i]; break; }
             }
             if (entry) {
                 app.name = field(entry->name, sizeof(entry->name));
