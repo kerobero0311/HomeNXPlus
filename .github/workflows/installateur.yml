@@ -33,6 +33,7 @@ jobs:
           Get-ChildItem installateur\*.ps1, boutique\*.ps1 | ForEach-Object {
             $null = [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$t, [ref]$e)
             if ($e.Count) { $ko++; Write-Host "::error file=$($_.Name)::$($e[0].Message)" }
+            if ($_.Length -lt 500) { $ko++; Write-Host "::error file=$($_.Name)::script vide ou tronqué ($($_.Length) octets)" }
           }
           exit $ko
 
