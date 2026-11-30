@@ -32,19 +32,19 @@ button.main { background: var(--red); border-color: var(--red); color: #fff; }
 input[type=search] { flex: 1 1 220px; font: 15px var(--body); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
 section.cat { display: grid; gap: 10px; }
 .cat p { margin: 0; color: var(--muted); font-size: 14px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
 div.item { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; align-content: start; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
 div.item:has(input:checked) { border-color: var(--teal); background: #12221f; }
 div.item label { display: contents; cursor: pointer; }
 div.item input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--teal); cursor: pointer; }
 div.item b { font-weight: 700; cursor: pointer; }
-div.item > span, div.item > small, div.item > details { grid-column: 2; }
+div.item > span, div.item > small, div.item > .fiche { grid-column: 2; }
 div.item > span { color: var(--muted); font-size: 13.5px; }
 div.item > small { font: 12px var(--mono); color: var(--muted); }
-details summary { cursor: pointer; color: var(--teal); font-size: 13px; font-weight: 600; }
-details p { margin: 8px 0 6px; font-size: 13.5px; color: var(--ink); }
-details dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; font-size: 12.5px; }
-details dt { color: var(--muted); } details dd { margin: 0; overflow-wrap: anywhere; }
+.fiche { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 4px; }
+.fiche p { margin: 6px 0 8px; font-size: 14px; color: var(--ink); }
+.fiche dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; font-size: 12.5px; }
+.fiche dt { color: var(--muted); } .fiche dd { margin: 0; overflow-wrap: anywhere; }
 .tag { font: 600 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--amber); margin-left: 6px; }
 .panier { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(11,13,18,.96); border-top: 1px solid var(--line); padding: 12px max(16px, env(safe-area-inset-left, 0px)); backdrop-filter: blur(6px); }
 .panier .in { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
@@ -62,7 +62,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   <header>
     <div class="eyebrow">HomeNX+ · installateur</div>
     <h1>Ta Switch, <b>comme une liste de courses</b></h1>
-    <p class="lead">Coche ce que tu veux sur ta carte SD. Une fois la carte prête, chaque appli marche directement sur la Switch, sans PC. Tu télécharges un petit fichier <code>selection.json</code>, puis <code>INSTALLER.bat</code> télécharge chaque élément depuis sa page officielle, le décompresse, le range au bon endroit et vérifie la copie.</p>
+    <p class="lead">Coche ce que tu veux sur ta carte SD. Chaque fiche explique à quoi sert l'appli, comment la lancer, ce qu'il faut, qui l'a créée et où trouver ses fichiers officiels. Une fois la carte prête, chaque appli marche directement sur la Switch, sans PC. Tu télécharges un petit fichier <code>selection.json</code>, puis <code>INSTALLER.bat</code> télécharge chaque élément depuis sa page officielle, le décompresse, le range au bon endroit et vérifie la copie.</p>
   </header>
 
   <ol class="steps">
@@ -116,7 +116,7 @@ function carte(item, groupe) {
   const tag = item.obligatoire ? '<span class="tag">base</span>' : item.recommande ? '<span class="tag">conseillé</span>' : '';
   const lien = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t || u.replace(/^https?:\/\//, ''))}</a>` : '';
   const src = `<small>${item.auteur ? 'par ' + esc(item.auteur) + ' · ' : ''}${esc(item.licence || '')}</small>`;
-  const fiche = item.presentation || item.lien ? `<details><summary>Présentation, auteur et liens</summary>
+  const fiche = item.presentation || item.lien ? `<div class="fiche">
     ${item.presentation ? `<p>${esc(item.presentation)}</p>` : ''}<dl>
     ${item.lancement ? `<dt>Sur la Switch</dt><dd>${esc(item.lancement)}</dd>` : ''}
     ${item.besoin ? `<dt>Il faut</dt><dd>${esc(item.besoin)}</dd>` : ''}
@@ -124,7 +124,7 @@ function carte(item, groupe) {
     ${item.lien ? `<dt>Code source</dt><dd>${lien(item.lien)}</dd>` : ''}
     ${item.lien && item.depot ? `<dt>Fichiers d'origine</dt><dd>${lien(item.lien + '/releases/latest', 'dernière version officielle')}</dd>` : ''}
     ${item.site ? `<dt>Site</dt><dd>${lien(item.site)}</dd>` : ''}
-    ${item.licence ? `<dt>Licence</dt><dd>${esc(item.licence)}</dd>` : ''}</dl></details>` : '';
+    ${item.licence ? `<dt>Licence</dt><dd>${esc(item.licence)}</dd>` : ''}</dl></div>` : '';
   return `<div class="item" data-txt="${esc((item.nom + ' ' + item.texte + ' ' + (item.auteur || '') + ' ' + (item.depot || '')).toLowerCase())}">
     <label><input type="checkbox" data-g="${groupe}" value="${esc(item.id)}" ${coche}>
     <b>${esc(item.nom)}${tag}</b></label><span>${esc(item.texte)}</span>${src}${fiche}</div>`;

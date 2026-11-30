@@ -55,7 +55,7 @@ h1 { font: 700 clamp(28px, 5.4vw, 44px)/1.05 var(--display); margin: 0; text-wra
 section.rayon { display: grid; gap: 10px; }
 h2 { font: 600 19px var(--display); margin: 6px 0 0; }
 .rtext { margin: 0; color: var(--muted); font-size: 14px; max-width: 70ch; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
 .card { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; gap: 6px; background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; min-width: 0; transition: border-color .12s, transform .12s; }
 .card:hover { transform: translateY(-1px); border-color: var(--muted); }
 .card.on { border-color: var(--ok); background: linear-gradient(0deg, var(--ok-soft), var(--panel) 70%); }
@@ -73,11 +73,11 @@ code { font: .88em var(--mono); background: var(--chip); border: 1px solid var(-
 .foot { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 12px; }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .card .cname { cursor: pointer; }
-.card details summary { cursor: pointer; color: var(--accent); font-size: 13px; font-weight: 700; }
-.card details p { margin: 8px 0 6px; font-size: 13.5px; }
-.card details dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; font-size: 12.5px; }
-.card details dt { color: var(--muted); } .card details dd { margin: 0; overflow-wrap: anywhere; }
-.card details a { color: var(--accent); }
+.card .fiche { border-top: 1px solid var(--line); padding-top: 6px; }
+.card .fiche p { margin: 8px 0 6px; font-size: 13.5px; }
+.card .fiche dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; font-size: 12.5px; }
+.card .fiche dt { color: var(--muted); } .card .fiche dd { margin: 0; overflow-wrap: anywhere; }
+.card .fiche a { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 </style>
 
@@ -158,7 +158,7 @@ function render() {
       add(a.depot === 'local' ? 'HomeNX+' : a.licence);
       lab.append(cb, n, t, bd);
       if (a.presentation || a.lien) {
-        const d = document.createElement('details'); const s = document.createElement('summary'); s.textContent = 'Présentation, auteur et liens'; d.append(s);
+        const d = document.createElement('div'); d.className = 'fiche';
         if (a.presentation) { const pp = document.createElement('p'); pp.textContent = a.presentation; d.append(pp); }
         const dl = document.createElement('dl');
         const ligne = (k, v, url) => { if (!v) return; const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd');
