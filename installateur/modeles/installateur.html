@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HomeNX+ — Installateur « liste de courses »</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Page générée par installateur/generer_pages.ps1 depuis boutique/catalogue.json et installateur/base.json : ne pas modifier docs/installateur.html à la main. */
+:root {
+  --bg: #0b0d12; --panel: #151923; --panel2: #1b2030; --line: #262c3a; --ink: #eef1f7; --muted: #98a1b5; --red: #ff4b3e; --teal: #2de0c8; --amber: #ffb020;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif; --body: "Manrope", "Segoe UI", system-ui, sans-serif; --mono: "JetBrains Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.55 var(--body); padding: 28px max(16px, env(safe-area-inset-right, 0px)) 120px max(16px, env(safe-area-inset-left, 0px)); }
+.wrap { max-width: 1100px; margin: 0 auto; display: grid; gap: 26px; }
+a { color: var(--teal); }
+.eyebrow { font: 600 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+h1 { font: 800 clamp(28px, 5.5vw, 48px)/1.05 var(--display); margin: 6px 0 10px; letter-spacing: -.02em; }
+h1 b { color: var(--red); }
+h2 { font: 600 18px var(--display); margin: 0 0 4px; }
+.lead { color: var(--muted); margin: 0; max-width: 70ch; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; counter-reset: s; padding: 0; margin: 0; list-style: none; }
+.steps li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--muted); }
+.steps li::before { counter-increment: s; content: counter(s); display: block; font: 800 20px var(--display); color: var(--red); }
+.steps b { color: var(--ink); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button, .btn { font: 600 14px var(--body); border-radius: 999px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); padding: 8px 14px; cursor: pointer; }
+button:hover, button:focus-visible { border-color: var(--teal); outline: none; }
+button.main { background: var(--red); border-color: var(--red); color: #fff; }
+input[type=search] { flex: 1 1 220px; font: 15px var(--body); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
+section.cat { display: grid; gap: 10px; }
+.cat p { margin: 0; color: var(--muted); font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+label.item { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; cursor: pointer; }
+label.item:has(input:checked) { border-color: var(--teal); background: #12221f; }
+label.item input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--teal); }
+label.item b { font-weight: 700; }
+label.item span { grid-column: 2; color: var(--muted); font-size: 13.5px; }
+label.item small { grid-column: 2; font: 12px var(--mono); color: var(--muted); }
+.tag { font: 600 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--amber); margin-left: 6px; }
+.panier { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(11,13,18,.96); border-top: 1px solid var(--line); padding: 12px max(16px, env(safe-area-inset-left, 0px)); backdrop-filter: blur(6px); }
+.panier .in { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.panier .resume { color: var(--muted); font-size: 14px; min-width: 0; flex: 1 1 300px; }
+.panier .resume b { color: var(--ink); }
+.note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 10px; padding: 12px 14px; font-size: 14px; color: var(--muted); }
+.note b { color: var(--ink); }
+code { font: 13px var(--mono); background: var(--panel2); padding: 1px 6px; border-radius: 6px; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">HomeNX+ · installateur</div>
+    <h1>Ta Switch, <b>comme une liste de courses</b></h1>
+    <p class="lead">Coche ce que tu veux sur ta carte SD. Tu télécharges un petit fichier <code>selection.json</code>, puis <code>INSTALLER.bat</code> télécharge chaque élément depuis sa page officielle, le décompresse, le range au bon endroit et vérifie la copie.</p>
+  </header>
+
+  <ol class="steps">
+    <li><b>Coche</b> la base et les applis ci-dessous.</li>
+    <li><b>Télécharge</b> selection.json (bouton en bas).</li>
+    <li>Branche la carte SD, lance <b>INSTALLER.bat</b>.</li>
+    <li>Lance <b>VERIFIER.bat</b> : bilan de santé.</li>
+    <li>Suis le guide <a href="guides/demarrer.html">Démarrer</a> pour le premier démarrage.</li>
+  </ol>
+
+  <div class="note"><b>Ce qui n'est jamais fourni :</b> firmware, clés, jeux, ROM, patchs de signature. HomeNX+ n'installe que des logiciels libres, depuis leurs dépôts officiels. Avant toute chose : <a href="guides/demarrer.html#compatible">ta console est-elle compatible ?</a> et <a href="guides/demarrer.html#nand">sauvegarde ta NAND</a>.</div>
+
+  <div class="bar">
+    <input type="search" id="q" placeholder="Chercher une appli (vidéo, sauvegarde, overlay…)" aria-label="Chercher">
+    <button data-preset="essentiel">Pack essentiel</button>
+    <button data-preset="complet">Tout recommandé</button>
+    <button data-preset="rien">Tout décocher</button>
+  </div>
+
+  <div id="listes"></div>
+
+  <footer>HomeNX+ — logiciel libre (GPL-3.0), d'après HomeNX (ad3333m) et SwitchU (PoloNX). Chaque appli garde sa licence et son auteur : voir CREDITS.md. Catalogue du <span id="vcat"></span>.</footer>
+</div>
+
+<div class="panier" role="region" aria-label="Ta liste">
+  <div class="in">
+    <div class="resume" id="resume">—</div>
+    <div class="bar">
+      <button id="copier">Copier la liste</button>
+      <button class="main" id="dl">Télécharger selection.json</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DONNEES = /*__DONNEES__*/null;
+const ESSENTIEL = ['jksv', 'nxshell', 'sphaira', 'aio', 'ovlloader', 'ultrahand', 'statusmon', 'quickntp', 'sysclk', 'ftpd'];
+const CLE = 'hnp_installateur_v1';
+const etat = JSON.parse(localStorage.getItem(CLE) || 'null') || {
+  base: DONNEES.base.filter(b => b.obligatoire || b.recommande).map(b => b.id),
+  applis: DONNEES.applis.filter(a => a.recommande).map(a => a.id)
+};
+const sauver = () => { localStorage.setItem(CLE, JSON.stringify(etat)); resume(); };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function carte(item, groupe) {
+  const coche = etat[groupe].includes(item.id) ? 'checked' : '';
+  const tag = item.obligatoire ? '<span class="tag">base</span>' : item.recommande ? '<span class="tag">conseillé</span>' : '';
+  const src = item.depot ? `<small>${esc(item.depot)} · ${esc(item.licence || '')}</small>` : `<small>${esc(item.licence || '')}</small>`;
+  return `<label class="item" data-txt="${esc((item.nom + ' ' + item.texte + ' ' + (item.depot || '')).toLowerCase())}">
+    <input type="checkbox" data-g="${groupe}" value="${esc(item.id)}" ${coche}>
+    <b>${esc(item.nom)}${tag}</b><span>${esc(item.texte)}</span>${src}</label>`;
+}
+function dessiner() {
+  let h = `<section class="cat"><h2>La base</h2><p>Obligatoire sur une carte neuve : le menu de démarrage et le firmware personnalisé.</p><div class="grid">${DONNEES.base.map(b => carte(b, 'base')).join('')}</div></section>`;
+  for (const c of DONNEES.categories) {
+    const l = DONNEES.applis.filter(a => a.cat === c.id);
+    if (!l.length) continue;
+    h += `<section class="cat"><h2>${esc(c.nom)}</h2><p>${esc(c.texte)}</p><div class="grid">${l.map(a => carte(a, 'applis')).join('')}</div></section>`;
+  }
+  document.getElementById('listes').innerHTML = h;
+  document.getElementById('vcat').textContent = DONNEES.version;
+}
+function resume() {
+  const n = etat.applis.length;
+  document.getElementById('resume').innerHTML = `<b>${etat.base.length}</b> élément(s) de base · <b>${n}</b> appli(s) : ${esc(etat.applis.map(id => (DONNEES.applis.find(a => a.id === id) || {}).nom || id).join(', ') || 'aucune')}`;
+}
+function selection() { return { outil: 'HomeNX+', version: 1, date: new Date().toISOString().slice(0, 10), base: etat.base, applis: etat.applis }; }
+
+document.addEventListener('change', e => {
+  const i = e.target; if (!i.dataset || !i.dataset.g) return;
+  const g = etat[i.dataset.g];
+  if (i.checked && !g.includes(i.value)) g.push(i.value);
+  if (!i.checked) etat[i.dataset.g] = g.filter(x => x !== i.value);
+  sauver();
+});
+document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+  const p = b.dataset.preset;
+  etat.base = DONNEES.base.filter(x => x.obligatoire || (p !== 'rien' && x.recommande)).map(x => x.id);
+  etat.applis = p === 'rien' ? [] : p === 'essentiel' ? ESSENTIEL.filter(id => DONNEES.applis.some(a => a.id === id)) : DONNEES.applis.filter(a => a.recommande).map(a => a.id);
+  dessiner(); sauver();
+}));
+document.getElementById('q').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('label.item').forEach(l => l.classList.toggle('hidden', q && !l.dataset.txt.includes(q)));
+  document.querySelectorAll('section.cat').forEach(s => s.classList.toggle('hidden', !s.querySelector('label.item:not(.hidden)')));
+});
+document.getElementById('dl').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(selection(), null, 2)], { type: 'application/json' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'selection.json' });
+  document.body.append(a); a.click(); a.remove();
+});
+document.getElementById('copier').addEventListener('click', async () => {
+  const t = 'Base : ' + etat.base.join(', ') + '\nApplis : ' + etat.applis.join(', ');
+  try { await navigator.clipboard.writeText(t); document.getElementById('copier').textContent = 'Copié'; } catch { alert(t); }
+});
+dessiner(); resume();
+</script>
+</body>
+</html>

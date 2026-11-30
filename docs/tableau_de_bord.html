@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HomeNX+ — Tableau de bord de la carte SD</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root { --bg:#0b0d12; --panel:#151923; --line:#262c3a; --ink:#eef1f7; --muted:#98a1b5; --red:#ff4b3e; --teal:#2de0c8; --amber:#ffb020;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif; --body:"Manrope","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",Consolas,monospace; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15.5px/1.55 var(--body); padding:28px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px)); }
+.wrap { max-width:1000px; margin:0 auto; display:grid; gap:22px; }
+a { color:var(--teal); }
+.eyebrow { font:600 12px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--teal); }
+h1 { font:800 clamp(26px,5vw,42px)/1.05 var(--display); margin:6px 0 8px; }
+h1 b { color:var(--red); }
+h2 { font:600 17px var(--display); margin:0 0 8px; }
+.muted { color:var(--muted); }
+.drop { border:2px dashed var(--line); border-radius:14px; padding:26px; text-align:center; color:var(--muted); cursor:pointer; }
+.drop.on { border-color:var(--teal); color:var(--ink); }
+.tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.tile { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; }
+.tile b { display:block; font:800 30px/1 var(--display); font-variant-numeric:tabular-nums; }
+.tile small { font:600 11.5px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.PROBLEME { --c:var(--red); } .ATTENTION { --c:var(--amber); } .OK { --c:var(--teal); } .INFO { --c:var(--muted); }
+.tile b { color:var(--c); }
+.ligne { display:grid; grid-template-columns:110px 160px 1fr; gap:4px 14px; padding:10px 0; border-bottom:1px solid var(--line); }
+.ligne .e { font:600 12px var(--mono); color:var(--c); letter-spacing:.06em; }
+.ligne .s { font-weight:700; }
+.ligne .c { grid-column:3; color:var(--muted); font-size:14px; }
+.ligne .c::before { content:"→ "; }
+.filtres { display:flex; gap:8px; flex-wrap:wrap; }
+.filtres button { font:600 13px var(--body); border-radius:999px; border:1px solid var(--line); background:var(--panel); color:var(--ink); padding:6px 12px; cursor:pointer; }
+.filtres button[aria-pressed=true] { border-color:var(--teal); }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font:600 11.5px var(--mono); text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+td.n { font-family:var(--mono); white-space:nowrap; }
+@media (max-width:640px) { .tiles { grid-template-columns:repeat(2,1fr); } .ligne { grid-template-columns:1fr; } .ligne .c { grid-column:1; } }
+.hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">HomeNX+ · tableau de bord</div>
+    <h1>Santé de <b>ta carte SD</b></h1>
+    <p class="muted">Lance <code>VERIFIER.bat</code>, puis dépose ici le fichier <code>rapports/verif_….json</code>. Rien n'est envoyé sur Internet : tout reste dans ton navigateur.</p>
+  </header>
+  <label class="drop" id="drop">Glisse le rapport ici, ou clique pour le choisir<input type="file" id="f" accept=".json" hidden></label>
+  <div id="vue" class="hidden" style="display:grid;gap:22px">
+    <p class="muted" id="entete"></p>
+    <div class="tiles" id="tiles"></div>
+    <section><h2>Points vérifiés</h2>
+      <div class="filtres" id="filtres"></div>
+      <div id="points"></div>
+    </section>
+    <section id="secPl"><h2>Derniers plantages</h2>
+      <table><thead><tr><th>Date (console)</th><th>Processus</th><th>Code</th><th>Explication</th></tr></thead><tbody id="pl"></tbody></table>
+    </section>
+  </div>
+  <p class="muted"><a href="index.html">Accueil</a> · <a href="guides/demarrer.html#depannage">Guide de dépannage</a> · <a href="installateur.html">Installateur</a></p>
+</div>
+<script>
+const ORDRE = ['PROBLEME', 'ATTENTION', 'INFO', 'OK'];
+const NOMS = { PROBLEME: 'Problèmes', ATTENTION: 'À surveiller', INFO: 'Infos', OK: 'OK' };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let rap = null, filtre = null;
+function afficher() {
+  const pts = [].concat(rap.points || []).sort((a, b) => ORDRE.indexOf(a.etat) - ORDRE.indexOf(b.etat));
+  document.getElementById('entete').textContent = `Rapport du ${rap.date} · carte ${rap.carte}`;
+  document.getElementById('tiles').innerHTML = ORDRE.map(e => `<div class="tile ${e}"><b>${pts.filter(p => p.etat === e).length}</b><small>${NOMS[e]}</small></div>`).join('');
+  document.getElementById('filtres').innerHTML = [null, ...ORDRE].map(e => `<button data-e="${e ?? ''}" aria-pressed="${filtre === e}">${e ? NOMS[e] : 'Tout'}</button>`).join('');
+  document.getElementById('points').innerHTML = pts.filter(p => !filtre || p.etat === filtre).map(p =>
+    `<div class="ligne ${esc(p.etat)}"><span class="e">${esc(p.etat)}</span><span class="s">${esc(p.sujet)}</span><span>${esc(p.detail)}</span>${p.conseil && p.etat !== 'OK' ? `<span class="c">${esc(p.conseil)}</span>` : ''}</div>`).join('');
+  const pl = [].concat(rap.plantages || []);
+  document.getElementById('secPl').classList.toggle('hidden', !pl.length);
+  document.getElementById('pl').innerHTML = pl.map(x => `<tr><td class="n">${esc(x.date)}</td><td>${esc(x.processus)}</td><td class="n">${esc(x.code)}</td><td>${esc(x.explication)}</td></tr>`).join('');
+  document.getElementById('vue').classList.remove('hidden');
+}
+document.getElementById('filtres').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filtre = b.dataset.e || null; afficher(); });
+function lire(file) { file.text().then(t => { rap = JSON.parse(t.replace(/^﻿/, '')); afficher(); }).catch(() => alert('Ce fichier n\'est pas un rapport VERIFIER.bat.')); }
+const d = document.getElementById('drop');
+document.getElementById('f').addEventListener('change', e => e.target.files[0] && lire(e.target.files[0]));
+['dragover', 'dragenter'].forEach(t => d.addEventListener(t, e => { e.preventDefault(); d.classList.add('on'); }));
+['dragleave', 'drop'].forEach(t => d.addEventListener(t, e => { e.preventDefault(); d.classList.remove('on'); }));
+d.addEventListener('drop', e => e.dataTransfer.files[0] && lire(e.dataTransfer.files[0]));
+</script>
+</body>
+</html>

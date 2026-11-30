@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HomeNX+ — Installateur « liste de courses »</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Page générée par installateur/generer_pages.ps1 depuis boutique/catalogue.json et installateur/base.json : ne pas modifier docs/installateur.html à la main. */
+:root {
+  --bg: #0b0d12; --panel: #151923; --panel2: #1b2030; --line: #262c3a; --ink: #eef1f7; --muted: #98a1b5; --red: #ff4b3e; --teal: #2de0c8; --amber: #ffb020;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif; --body: "Manrope", "Segoe UI", system-ui, sans-serif; --mono: "JetBrains Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.55 var(--body); padding: 28px max(16px, env(safe-area-inset-right, 0px)) 120px max(16px, env(safe-area-inset-left, 0px)); }
+.wrap { max-width: 1100px; margin: 0 auto; display: grid; gap: 26px; }
+a { color: var(--teal); }
+.eyebrow { font: 600 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+h1 { font: 800 clamp(28px, 5.5vw, 48px)/1.05 var(--display); margin: 6px 0 10px; letter-spacing: -.02em; }
+h1 b { color: var(--red); }
+h2 { font: 600 18px var(--display); margin: 0 0 4px; }
+.lead { color: var(--muted); margin: 0; max-width: 70ch; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; counter-reset: s; padding: 0; margin: 0; list-style: none; }
+.steps li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--muted); }
+.steps li::before { counter-increment: s; content: counter(s); display: block; font: 800 20px var(--display); color: var(--red); }
+.steps b { color: var(--ink); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button, .btn { font: 600 14px var(--body); border-radius: 999px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); padding: 8px 14px; cursor: pointer; }
+button:hover, button:focus-visible { border-color: var(--teal); outline: none; }
+button.main { background: var(--red); border-color: var(--red); color: #fff; }
+input[type=search] { flex: 1 1 220px; font: 15px var(--body); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
+section.cat { display: grid; gap: 10px; }
+.cat p { margin: 0; color: var(--muted); font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+label.item { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; cursor: pointer; }
+label.item:has(input:checked) { border-color: var(--teal); background: #12221f; }
+label.item input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--teal); }
+label.item b { font-weight: 700; }
+label.item span { grid-column: 2; color: var(--muted); font-size: 13.5px; }
+label.item small { grid-column: 2; font: 12px var(--mono); color: var(--muted); }
+.tag { font: 600 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--amber); margin-left: 6px; }
+.panier { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(11,13,18,.96); border-top: 1px solid var(--line); padding: 12px max(16px, env(safe-area-inset-left, 0px)); backdrop-filter: blur(6px); }
+.panier .in { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.panier .resume { color: var(--muted); font-size: 14px; min-width: 0; flex: 1 1 300px; }
+.panier .resume b { color: var(--ink); }
+.note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 10px; padding: 12px 14px; font-size: 14px; color: var(--muted); }
+.note b { color: var(--ink); }
+code { font: 13px var(--mono); background: var(--panel2); padding: 1px 6px; border-radius: 6px; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">HomeNX+ · installateur</div>
+    <h1>Ta Switch, <b>comme une liste de courses</b></h1>
+    <p class="lead">Coche ce que tu veux sur ta carte SD. Tu télécharges un petit fichier <code>selection.json</code>, puis <code>INSTALLER.bat</code> télécharge chaque élément depuis sa page officielle, le décompresse, le range au bon endroit et vérifie la copie.</p>
+  </header>
+
+  <ol class="steps">
+    <li><b>Coche</b> la base et les applis ci-dessous.</li>
+    <li><b>Télécharge</b> selection.json (bouton en bas).</li>
+    <li>Branche la carte SD, lance <b>INSTALLER.bat</b>.</li>
+    <li>Lance <b>VERIFIER.bat</b> : bilan de santé.</li>
+    <li>Suis le guide <a href="guides/demarrer.html">Démarrer</a> pour le premier démarrage.</li>
+  </ol>
+
+  <div class="note"><b>Ce qui n'est jamais fourni :</b> firmware, clés, jeux, ROM, patchs de signature. HomeNX+ n'installe que des logiciels libres, depuis leurs dépôts officiels. Avant toute chose : <a href="guides/demarrer.html#compatible">ta console est-elle compatible ?</a> et <a href="guides/demarrer.html#nand">sauvegarde ta NAND</a>.</div>
+
+  <div class="bar">
+    <input type="search" id="q" placeholder="Chercher une appli (vidéo, sauvegarde, overlay…)" aria-label="Chercher">
+    <button data-preset="essentiel">Pack essentiel</button>
+    <button data-preset="complet">Tout recommandé</button>
+    <button data-preset="rien">Tout décocher</button>
+  </div>
+
+  <div id="listes"></div>
+
+  <footer>HomeNX+ — logiciel libre (GPL-3.0), d'après HomeNX (ad3333m) et SwitchU (PoloNX). Chaque appli garde sa licence et son auteur : voir CREDITS.md. Catalogue du <span id="vcat"></span>.</footer>
+</div>
+
+<div class="panier" role="region" aria-label="Ta liste">
+  <div class="in">
+    <div class="resume" id="resume">—</div>
+    <div class="bar">
+      <button id="copier">Copier la liste</button>
+      <button class="main" id="dl">Télécharger selection.json</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DONNEES = {"version":"2026-11-25","categories":[{"id":"films","nom":"Films et séries","texte":"Regarder des films, des séries et des vidéos sur la Switch."},{"id":"musique","nom":"Musique","texte":"Écouter ta musique, même pendant les jeux."},{"id":"jeux","nom":"Jouer plus","texte":"Jouer aux jeux du PC sur la Switch."},{"id":"enjeu","nom":"Outils en jeu (overlays)","texte":"Des menus par-dessus les jeux : L + ↓ + R3. Il faut d\u0027abord la base nx-ovlloader et Ultrahand."},{"id":"outils","nom":"Outils pratiques","texte":"Sauvegardes, fichiers, transferts, mises à jour."},{"id":"manettes","nom":"Manettes et réseau","texte":"Manettes d\u0027autres consoles, jeu local à plusieurs."},{"id":"homenx","nom":"HomeNX+ et Claude","texte":"Le menu HOME amélioré et l\u0027assistant Claude."}],"base":[{"id":"hekate","nom":"Hekate (CTCaer)","texte":"Le menu de démarrage : choisir emuMMC, sysMMC, Linux ; sauvegarder la NAND ; créer l\u0027emuMMC ; monter la carte en USB.","depot":"CTCaer/hekate","licence":"GPL-2.0","obligatoire":true},{"id":"atmosphere","nom":"Atmosphère (officiel)","texte":"Le firmware personnalisé : lance les homebrews, les mods, les triches et les overlays. Inclut le menu homebrew (hbmenu) et fusee.bin.","depot":"Atmosphere-NX/Atmosphere","licence":"GPL-2.0","obligatoire":true},{"id":"protection","nom":"Protection réseau de l\u0027emuMMC","texte":"Bloque les serveurs Nintendo depuis l\u0027emuMMC (atmosphere/hosts/emummc.txt) et masque le numéro de série (exosphere.ini). Effet secondaire : l\u0027heure ne se règle plus seule ; ajoute QuickNTP pour la régler.","depot":"","licence":"modèle HomeNX+","recommande":true}],"applis":[{"id":"switchwave","nom":"SwitchWave","cat":"films","texte":"Lecteur vidéo très fluide (jusqu\u0027à la 4K) : tes films sur la carte, une clé USB ou le PC.","depot":"averne/SwitchWave","licence":"GPL-3.0","recommande":true},{"id":"gmca","nom":"GMCA","cat":"films","texte":"Plex, Jellyfin, Emby et Stremio dans une seule appli.","depot":"thcolin/pleNx","licence":"Apache-2.0","recommande":true},{"id":"switchfin","nom":"Switchfin","cat":"films","texte":"Client Jellyfin : tes films du PC avec jaquettes et reprise.","depot":"dragonflylee/switchfin","licence":"Apache-2.0","recommande":false},{"id":"newpipe","nom":"Switch-NewPipe","cat":"films","texte":"YouTube sans compte ni publicité.","depot":"mirusu400/Switch-NewPipe","licence":"GPL-3.0","recommande":true},{"id":"tsvitch","nom":"TsVitch","cat":"films","texte":"Chaînes de télé gratuites en direct (listes IPTV).","depot":"giovannimirulla/TsVitch","licence":"GPL-3.0","recommande":false},{"id":"wiliwili","nom":"wiliwili","cat":"films","texte":"Bilibili (vidéos et animés), plutôt en chinois.","depot":"xfangfang/wiliwili","licence":"GPL-3.0","recommande":false},{"id":"nxmp","nom":"NXMP","cat":"films","texte":"Autre lecteur vidéo (réseau SMB, FTP, HTTP). SwitchWave suffit en général.","depot":"proconsule/nxmp","licence":"GPL-3.0","recommande":false},{"id":"nxmilk","nom":"NXMilk","cat":"musique","texte":"Ta musique (SD, USB, réseau) avec des animations.","depot":"proconsule/NXMilk","licence":"GPL-3.0","recommande":true},{"id":"systune","nom":"sys-tune","cat":"musique","texte":"Ta musique en fond pendant les jeux, réglée depuis un overlay.","depot":"HookedBehemoth/sys-tune","licence":"GPL-2.0","recommande":false},{"id":"moonlight","nom":"Moonlight","cat":"jeux","texte":"Les jeux du PC sur la Switch (avec Sunshine sur le PC). Sert aussi pour Netflix \u0026 co par le PC.","depot":"XITRIX/Moonlight-Switch","licence":"GPL-3.0","recommande":true},{"id":"ovlloader","nom":"nx-ovlloader (base des overlays)","cat":"enjeu","texte":"Indispensable pour tous les outils en jeu.","depot":"WerWolv/nx-ovlloader","licence":"ISC","recommande":true},{"id":"ultrahand","nom":"Ultrahand","cat":"enjeu","texte":"Le menu des overlays (L + ↓ + R3), en français.","depot":"ppkantorski/Ultrahand-Overlay","licence":"GPL-2.0","recommande":true},{"id":"sysclk","nom":"sys-clk","cat":"enjeu","texte":"Régler la vitesse du processeur (batterie ou performance).","depot":"retronx-team/sys-clk","licence":"libre","recommande":false},{"id":"fizeau","nom":"Fizeau","cat":"enjeu","texte":"Couleurs de l\u0027écran, filtre de lumière bleue le soir.","depot":"averne/Fizeau","licence":"GPL-2.0","recommande":false},{"id":"statusmon","nom":"Status Monitor","cat":"enjeu","texte":"Température, batterie, images par seconde à l\u0027écran.","depot":"masagrator/Status-Monitor-Overlay","licence":"GPL-2.0","recommande":true},{"id":"fpslocker","nom":"FPSLocker","cat":"enjeu","texte":"Choisir les images par seconde d\u0027un jeu.","depot":"masagrator/FPSLocker","licence":"GPL-2.0","recommande":false},{"id":"reversenx","nom":"ReverseNX-RT","cat":"enjeu","texte":"Forcer un jeu en mode TV ou portable (plus beau ou plus d\u0027autonomie).","depot":"masagrator/ReverseNX-RT","licence":"MIT","recommande":false},{"id":"edizon","nom":"EdiZon Overlay","cat":"enjeu","texte":"Codes de triche en jeu (à utiliser hors ligne).","depot":"proferabg/EdiZon-Overlay","licence":"voir le dépôt","recommande":false},{"id":"quickntp","nom":"QuickNTP","cat":"enjeu","texte":"Remettre l\u0027heure à jour en un appui (indispensable si les serveurs Nintendo sont bloqués : une heure fausse casse les mises à jour).","depot":"nedex/QuickNTP","licence":"GPL-2.0","recommande":true},{"id":"ovlsysmodules","nom":"Sysmodules (overlay)","cat":"enjeu","texte":"Allumer ou éteindre les modules en arrière-plan.","depot":"WerWolv/ovl-sysmodules","licence":"GPL-2.0","recommande":true},{"id":"jksv","nom":"JKSV","cat":"outils","texte":"Sauvegarder et restaurer les parties de tes jeux.","depot":"J-D-K/JKSV","licence":"GPL-3.0","recommande":true},{"id":"nxshell","nom":"NX-Shell","cat":"outils","texte":"Explorateur de fichiers de la carte SD.","depot":"joel16/NX-Shell","licence":"GPL-2.0","recommande":false},{"id":"activitylog","nom":"NX Activity Log","cat":"outils","texte":"Ton temps de jeu détaillé, jeu par jeu.","depot":"zdm65477730/NX-Activity-Log","licence":"MIT","recommande":true},{"id":"ftpd","nom":"ftpd","cat":"outils","texte":"Copier des fichiers entre le PC et la Switch par le Wi-Fi.","depot":"mtheall/ftpd","licence":"GPL-3.0","recommande":false},{"id":"sphaira","nom":"sphaira","cat":"outils","texte":"Menu homebrew moderne avec gestionnaire de fichiers.","depot":"ITotalJustice/sphaira","licence":"GPL-3.0","recommande":true},{"id":"aio","nom":"AIO Switch Updater","cat":"outils","texte":"Mettre à jour Atmosphère et Hekate (pour qui sait ce qu\u0027il fait).","depot":"HamletDuFromage/aio-switch-updater","licence":"GPL-3.0","recommande":false},{"id":"appstore","nom":"Homebrew App Store","cat":"outils","texte":"Un magasin d\u0027applis homebrew directement sur la Switch.","depot":"fortheusers/hb-appstore","licence":"GPL-3.0","recommande":false},{"id":"smm","nom":"SimpleModManager","cat":"outils","texte":"Activer ou désactiver des mods de jeux.","depot":"nadrino/SimpleModManager","licence":"GPL-3.0","recommande":false},{"id":"frametap","nom":"Switch Frame Tap","cat":"outils","texte":"Voir et filmer l\u0027écran de la Switch sur le PC (menu HOME compris).","depot":"TomasUribe/switch-frame-tap","licence":"GPL-2.0","recommande":false},{"id":"missioncontrol","nom":"MissionControl","cat":"manettes","texte":"Manettes PS4, PS5, Xbox en Bluetooth.","depot":"ndeadly/MissionControl","licence":"GPL-2.0","recommande":false},{"id":"syscon","nom":"sys-con","cat":"manettes","texte":"Manettes branchées en USB (PS, Xbox).","depot":"cathery/sys-con","licence":"GPL-3.0","recommande":false},{"id":"ldnmitm","nom":"ldn_mitm","cat":"manettes","texte":"Jouer en « local sans fil » par Internet avec des amis.","depot":"spacemeowx2/ldn_mitm","licence":"GPL-2.0","recommande":false},{"id":"presence","nom":"SwitchPresence","cat":"manettes","texte":"Montre sur Discord à quoi tu joues (avec un petit programme sur le PC). Ancien : peut ne pas marcher sur les derniers firmwares.","depot":"SunResearchInstitute/SwitchPresence-Rewritten","licence":"GPL-2.0","recommande":false}]};
+const ESSENTIEL = ['jksv', 'nxshell', 'sphaira', 'aio', 'ovlloader', 'ultrahand', 'statusmon', 'quickntp', 'sysclk', 'ftpd'];
+const CLE = 'hnp_installateur_v1';
+const etat = JSON.parse(localStorage.getItem(CLE) || 'null') || {
+  base: DONNEES.base.filter(b => b.obligatoire || b.recommande).map(b => b.id),
+  applis: DONNEES.applis.filter(a => a.recommande).map(a => a.id)
+};
+const sauver = () => { localStorage.setItem(CLE, JSON.stringify(etat)); resume(); };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function carte(item, groupe) {
+  const coche = etat[groupe].includes(item.id) ? 'checked' : '';
+  const tag = item.obligatoire ? '<span class="tag">base</span>' : item.recommande ? '<span class="tag">conseillé</span>' : '';
+  const src = item.depot ? `<small>${esc(item.depot)} · ${esc(item.licence || '')}</small>` : `<small>${esc(item.licence || '')}</small>`;
+  return `<label class="item" data-txt="${esc((item.nom + ' ' + item.texte + ' ' + (item.depot || '')).toLowerCase())}">
+    <input type="checkbox" data-g="${groupe}" value="${esc(item.id)}" ${coche}>
+    <b>${esc(item.nom)}${tag}</b><span>${esc(item.texte)}</span>${src}</label>`;
+}
+function dessiner() {
+  let h = `<section class="cat"><h2>La base</h2><p>Obligatoire sur une carte neuve : le menu de démarrage et le firmware personnalisé.</p><div class="grid">${DONNEES.base.map(b => carte(b, 'base')).join('')}</div></section>`;
+  for (const c of DONNEES.categories) {
+    const l = DONNEES.applis.filter(a => a.cat === c.id);
+    if (!l.length) continue;
+    h += `<section class="cat"><h2>${esc(c.nom)}</h2><p>${esc(c.texte)}</p><div class="grid">${l.map(a => carte(a, 'applis')).join('')}</div></section>`;
+  }
+  document.getElementById('listes').innerHTML = h;
+  document.getElementById('vcat').textContent = DONNEES.version;
+}
+function resume() {
+  const n = etat.applis.length;
+  document.getElementById('resume').innerHTML = `<b>${etat.base.length}</b> élément(s) de base · <b>${n}</b> appli(s) : ${esc(etat.applis.map(id => (DONNEES.applis.find(a => a.id === id) || {}).nom || id).join(', ') || 'aucune')}`;
+}
+function selection() { return { outil: 'HomeNX+', version: 1, date: new Date().toISOString().slice(0, 10), base: etat.base, applis: etat.applis }; }
+
+document.addEventListener('change', e => {
+  const i = e.target; if (!i.dataset || !i.dataset.g) return;
+  const g = etat[i.dataset.g];
+  if (i.checked && !g.includes(i.value)) g.push(i.value);
+  if (!i.checked) etat[i.dataset.g] = g.filter(x => x !== i.value);
+  sauver();
+});
+document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+  const p = b.dataset.preset;
+  etat.base = DONNEES.base.filter(x => x.obligatoire || (p !== 'rien' && x.recommande)).map(x => x.id);
+  etat.applis = p === 'rien' ? [] : p === 'essentiel' ? ESSENTIEL.filter(id => DONNEES.applis.some(a => a.id === id)) : DONNEES.applis.filter(a => a.recommande).map(a => a.id);
+  dessiner(); sauver();
+}));
+document.getElementById('q').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('label.item').forEach(l => l.classList.toggle('hidden', q && !l.dataset.txt.includes(q)));
+  document.querySelectorAll('section.cat').forEach(s => s.classList.toggle('hidden', !s.querySelector('label.item:not(.hidden)')));
+});
+document.getElementById('dl').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(selection(), null, 2)], { type: 'application/json' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'selection.json' });
+  document.body.append(a); a.click(); a.remove();
+});
+document.getElementById('copier').addEventListener('click', async () => {
+  const t = 'Base : ' + etat.base.join(', ') + '\nApplis : ' + etat.applis.join(', ');
+  try { await navigator.clipboard.writeText(t); document.getElementById('copier').textContent = 'Copié'; } catch { alert(t); }
+});
+dessiner(); resume();
+</script>
+</body>
+</html>

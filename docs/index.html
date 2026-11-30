@@ -1,13 +1,13 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ma Switch HomeNX+</title>
+<title>HomeNX+ — ta Switch homebrew, tout au même endroit</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Mise en page : accueil du dossier ; un bandeau, puis une tuile par document (guide, trailer, ludothÃ¨que, tournage), puis l'Ã©tat de la console. */
+/* Mise en page : accueil du dossier ; un bandeau, puis une tuile par document (guide, trailer, ludothèque, tournage), puis l'état de la console. */
 :root {
   --bg: #0b0d12; --panel: #151923; --line: #262c3a; --ink: #eef1f7; --muted: #98a1b5; --red: #ff4b3e; --teal: #2de0c8; --amber: #ffb020;
   --display: "Unbounded", "Arial Black", system-ui, sans-serif; --body: "Manrope", "Segoe UI", system-ui, sans-serif; --mono: "JetBrains Mono", Consolas, monospace;
@@ -41,32 +41,30 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="eyebrow">Dossier de la console Â· hors ligne, sans compte</div>
-    <h1>Ma Switch HomeNX<b>+</b></h1>
-    <p class="lead">Tout est ici, et s'ouvre sans Internet ni compte : le mode d'emploi, le trailer, la liste des jeux et la feuille de tournage.</p>
+    <div class="eyebrow">Switch homebrew · tout au même endroit</div>
+    <h1>HomeNX<b>+</b></h1>
+    <p class="lead">Prépare ta Switch de zéro sans fouiller dix dépôts : tu coches ce que tu veux, un script télécharge chaque logiciel depuis sa page officielle, le range sur la carte SD et vérifie tout. Guides, bilan de santé et menu HOME amélioré inclus.</p>
   </header>
 
   <nav class="tiles" aria-label="Documents">
-    <a class="tile" href="guide.html"><i>Mode d'emploi</i><b>Guide complet</b><span>DÃ©marrage, menu HOME, Claude, mÃ©dias, jeux, overlays, PC, Linux, secours, touches.</span></a>
-    <a class="tile" href="Guide_Switch_HomeNXPlus.pdf"><i>PDF Â· 6 pages</i><b>Guide Ã  imprimer</b><span>La mÃªme chose en PDF A4, Ã  garder ou Ã  envoyer.</span></a>
-    <a class="tile" href="trailer.html"><i>1 minute</i><b>Trailer animÃ©</b><span>Le tour de la console en 10 scÃ¨nes, avec pause et chapitres.</span></a>
-    <a class="tile" href="boutique.html"><i>35 applis</i><b>Boutique d'applis</b><span>Coche les applis voulues : l'installeur les tÃ©lÃ©charge et les range sur la carte SD.</span></a>
-    <a class="tile" href="tournage.html"><i>15 plans</i><b>Tournage du vrai trailer</b><span>Ce qu'il faut filmer sur la console, plan par plan, avec cases Ã  cocher.</span></a>
+    <a class="tile" href="installateur.html"><i>Commencer ici</i><b>Installateur « liste de courses »</b><span>Coche la base et tes applis, télécharge selection.json, lance INSTALLER.bat.</span></a>
+    <a class="tile" href="guides/demarrer.html"><i>De A à Z</i><b>Démarrer de zéro</b><span>Matériel, compatibilité, carte SD, sauvegarde NAND, emuMMC, heure, mises à jour, dépannage.</span></a>
+    <a class="tile" href="tableau_de_bord.html"><i>VERIFIER.bat</i><b>Santé de la carte SD</b><span>Dépose le rapport : problèmes, plantages expliqués, conseils.</span></a>
+    <a class="tile" href="guide.html"><i>Mode d'emploi</i><b>Guide du menu HomeNX+</b><span>Menu HOME, médias, overlays, PC, Linux, secours, touches.</span></a>
+    <a class="tile" href="boutique.html"><i>Applis</i><b>Boutique d'applis</b><span>Le catalogue détaillé des applis homebrew vérifiées.</span></a>
+    <a class="tile" href="trailer.html"><i>1 minute</i><b>Trailer animé</b><span>Le tour du menu HomeNX+ en 10 scènes.</span></a>
   </nav>
 
   <section style="display:grid;gap:12px">
-    <h2>Ã‰tat de la console (25/11/2026)</h2>
+    <h2>Les trois scripts</h2>
     <div class="state">
-      <div><small>SystÃ¨me</small><b>Hekate 6.5.5 Â· AtmosphÃ¨re 1.12.2 Â· firmware 23</b></div>
-      <div><small>Menu HOME</small><b>HomeNX (CardsNX) Â· HomeNX+ 0.9.3 en test</b></div>
-      <div><small>Carte SD</small><b>512 Go Â· 13 Go libres</b></div>
-      <div><small>Linux</small><b class="ok">Kubuntu installÃ©, Claude Code prÃªt</b></div>
-      <div><small>MÃ©dias</small><b>SwitchWave, GMCA, NewPipe, NXMilk, Moonlight</b></div>
-      <div><small>Ã€ faire</small><b class="todo">Tester 0.9.1 Ã  0.9.3, puis installer HomeNX+ comme vrai menu</b></div>
+      <div><small>INSTALLER.bat</small><b>Installe ta sélection sur la carte (base + applis), sans jamais écraser tes réglages.</b></div>
+      <div><small>VERIFIER.bat</small><b>Bilan de santé en lecture seule : Hekate, Atmosphère, emuMMC, espace, plantages, heure.</b></div>
+      <div><small>MAJ.bat</small><b>Met à jour tout ce qui a été installé, depuis les releases officielles.</b></div>
     </div>
   </section>
 
-  <footer>HomeNX+ est un logiciel libre (GPL-3.0), d'aprÃ¨s HomeNX (ad3333m) et SwitchU (PoloNX). Aucune clÃ©, aucun firmware ni aucun jeu n'est fourni.</footer>
+  <footer>HomeNX+ est un logiciel libre (GPL-3.0), d'après HomeNX (ad3333m) et SwitchU (PoloNX). Chaque appli appartient à ses auteurs (voir CREDITS.md). Aucune clé, aucun firmware, aucun jeu ni patch de signature n'est fourni. <a href="https://github.com/kerobero0311/HomeNXPlus" style="color:var(--teal)">Code source sur GitHub</a></footer>
 </div>
 </body>
 </html>

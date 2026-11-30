@@ -1,0 +1,30 @@
+{
+  "version": "2026-11-30",
+  "note": "Base d'une Switch homebrew : uniquement des projets officiels et légaux, téléchargés depuis leurs releases GitHub. Aucun firmware, clé, jeu ni patch de signature.",
+  "base": [
+    {
+      "id": "hekate",
+      "nom": "Hekate (CTCaer)",
+      "texte": "Le menu de démarrage : choisir emuMMC, sysMMC, Linux ; sauvegarder la NAND ; créer l'emuMMC ; monter la carte en USB.",
+      "depot": "CTCaer/hekate",
+      "licence": "GPL-2.0",
+      "obligatoire": true
+    },
+    {
+      "id": "atmosphere",
+      "nom": "Atmosphère (officiel)",
+      "texte": "Le firmware personnalisé : lance les homebrews, les mods, les triches et les overlays. Inclut le menu homebrew (hbmenu) et fusee.bin.",
+      "depot": "Atmosphere-NX/Atmosphere",
+      "licence": "GPL-2.0",
+      "obligatoire": true
+    },
+    {
+      "id": "protection",
+      "nom": "Protection réseau de l'emuMMC",
+      "texte": "Bloque les serveurs Nintendo depuis l'emuMMC (atmosphere/hosts/emummc.txt) et masque le numéro de série (exosphere.ini). Effet secondaire : l'heure ne se règle plus seule ; ajoute QuickNTP pour la régler.",
+      "depot": "",
+      "licence": "modèle HomeNX+",
+      "recommande": true
+    }
+  ]
+}

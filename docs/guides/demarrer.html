@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HomeNX+ — Démarrer de zéro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root { --bg:#0b0d12; --panel:#151923; --line:#262c3a; --ink:#eef1f7; --muted:#98a1b5; --red:#ff4b3e; --teal:#2de0c8; --amber:#ffb020;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif; --body:"Manrope","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",Consolas,monospace; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--body); padding:28px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px)); }
+.wrap { max-width:820px; margin:0 auto; }
+a { color:var(--teal); }
+.eyebrow { font:600 12px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--teal); }
+h1 { font:800 clamp(28px,5vw,44px)/1.05 var(--display); margin:6px 0 12px; }
+h1 b { color:var(--red); }
+h2 { font:600 21px var(--display); margin:44px 0 8px; padding-top:18px; border-top:1px solid var(--line); scroll-margin-top:16px; }
+h2 i { font:800 14px var(--mono); font-style:normal; color:var(--red); margin-right:8px; }
+h3 { font-size:16px; margin:20px 0 4px; }
+p, li { color:#d6dbe6; }
+.muted { color:var(--muted); }
+nav.toc { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 18px; columns:2 240px; font-size:14.5px; }
+nav.toc a { display:block; text-decoration:none; padding:2px 0; }
+.note { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--amber); border-radius:10px; padding:12px 14px; margin:14px 0; }
+.danger { border-left-color:var(--red); }
+code, kbd { font:13.5px var(--mono); background:#1b2030; padding:1px 6px; border-radius:6px; }
+table { width:100%; border-collapse:collapse; font-size:14.5px; margin:10px 0; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font:600 12px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+td:first-child { white-space:nowrap; font-family:var(--mono); font-size:13.5px; }
+ol li, ul li { margin:4px 0; }
+footer { color:var(--muted); font-size:13px; border-top:1px solid var(--line); margin-top:48px; padding-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">HomeNX+ · guide</div>
+  <h1>Démarrer <b>de zéro</b></h1>
+  <p class="muted">De la console d'origine à une Switch homebrew propre, en suivant l'ordre. Chaque étape dit quoi faire et comment vérifier que c'est bon. Compte 1 h 30 la première fois.</p>
+
+  <nav class="toc" aria-label="Sommaire">
+    <a href="#materiel">1. Le matériel</a>
+    <a href="#compatible">2. Ta console est-elle compatible ?</a>
+    <a href="#formatage">3. Préparer la carte SD</a>
+    <a href="#installer">4. Installer avec la liste de courses</a>
+    <a href="#nand">5. Sauvegarder la NAND</a>
+    <a href="#emummc">6. Créer l'emuMMC</a>
+    <a href="#demarrage">7. Premier démarrage</a>
+    <a href="#heure">8. L'heure et Internet</a>
+    <a href="#maj">9. Mettre à jour</a>
+    <a href="#depannage">10. Dépannage</a>
+    <a href="#linux">11. Linux (optionnel)</a>
+  </nav>
+
+  <h2 id="materiel"><i>01</i>Le matériel</h2>
+  <ul>
+    <li><b>Une carte microSD</b> de 128 Go ou plus, de marque (SanDisk, Samsung). Pour une emuMMC, compte 32 Go en plus de tes jeux.</li>
+    <li><b>Un PC Windows</b> avec un lecteur de carte (ou la Switch branchée en USB via Hekate).</li>
+    <li>Selon ta console : <b>un jig RCM</b> (petit outil à glisser dans le rail du Joy-Con droit) et un câble USB-C, ou une <b>puce (modchip)</b> déjà posée.</li>
+  </ul>
+
+  <h2 id="compatible"><i>02</i>Ta console est-elle compatible ?</h2>
+  <p>Tout dépend du modèle et du numéro de série (sous la console, à côté du port USB-C) :</p>
+  <table>
+    <tr><th>Modèle</th><th>Méthode</th></tr>
+    <tr><td>Switch V1 (2017–2018), non patchée</td><td>Faille RCM : jig + câble USB-C + envoi du payload Hekate depuis le PC (TegraRcmGUI) ou un dongle. Vérifie ton numéro de série sur un vérificateur public « Switch serial checker ».</td></tr>
+    <tr><td>V1 patchée, V2, Lite, OLED</td><td>Il faut une puce (modchip). Pose délicate (micro-soudure) : à confier à un réparateur si tu n'as jamais soudé. HomeNX+ prépare ensuite la carte de la même façon (payload.bin à la racine).</td></tr>
+  </table>
+  <div class="note danger"><b>Important.</b> Ne mets jamais à jour la console par Nintendo avant d'avoir vérifié qu'Atmosphère supporte la nouvelle version. Et pas de jeu en ligne depuis une console modifiée : risque de bannissement.</div>
+
+  <h2 id="formatage"><i>03</i>Préparer la carte SD</h2>
+  <p>La Switch lit le <b>FAT32</b> et l'exFAT, mais l'exFAT peut corrompre la carte en cas de plantage : choisis FAT32. Windows refuse de formater en FAT32 au-delà de 32 Go : utilise <b>Rufus</b> (option « Non amorçable », système de fichiers FAT32, taille de cluster 64 Ko) ou l'outil gratuit <b>guiformat</b>.</p>
+  <div class="note"><b>Le formatage efface tout.</b> Sauvegarde d'abord le dossier <code>Nintendo</code> et tes captures si la carte a déjà servi. L'installateur HomeNX+ ne formate jamais tout seul.</div>
+  <p>Ensuite, donne-lui un nom clair (par exemple <code>SWITCH SD</code>) : les scripts la retrouvent plus facilement.</p>
+
+  <h2 id="installer"><i>04</i>Installer avec la liste de courses</h2>
+  <ol>
+    <li>Ouvre <a href="../installateur.html">l'installateur</a>, coche la base (Hekate, Atmosphère, protection réseau) et tes applis. Le bouton « Pack essentiel » coche une base sûre.</li>
+    <li>Clique « Télécharger selection.json ». Le fichier arrive dans ton dossier Téléchargements.</li>
+    <li>Télécharge le dépôt HomeNX+ (bouton vert « Code » &gt; « Download ZIP » sur GitHub), décompresse-le, branche la carte, double-clique <code>INSTALLER.bat</code>.</li>
+    <li>Le script trouve la carte, refuse le disque du PC, demande <code>OUI</code>, puis télécharge, décompresse, range et vérifie chaque fichier.</li>
+    <li>Double-clique <code>VERIFIER.bat</code> : tout doit être en <b>OK</b> ou <b>INFO</b>. Ouvre ensuite <a href="../tableau_de_bord.html">le tableau de bord</a> et charge le rapport.</li>
+  </ol>
+
+  <h2 id="nand"><i>05</i>Sauvegarder la NAND (à ne pas sauter)</h2>
+  <p>La NAND est la mémoire interne de la console. Sa sauvegarde est ta seule assurance en cas de problème.</p>
+  <ol>
+    <li>Démarre Hekate (RCM ou puce). Menu <b>Tools &gt; Backup eMMC</b>.</li>
+    <li>Fais <b>eMMC BOOT0 &amp; BOOT1</b>, puis <b>eMMC RAW GPP</b> (environ 30 min). Si la carte manque de place, Hekate découpe en morceaux : copie-les sur le PC au fur et à mesure.</li>
+    <li>Garde aussi le fichier <code>prod.keys</code> que tu peux extraire <b>de ta propre console</b> avec Lockpick_RCM : il sert à ouvrir ta sauvegarde. Il est unique et ne se partage jamais.</li>
+    <li>Range le tout sur le PC <b>et</b> sur un autre support (clé USB, cloud privé).</li>
+  </ol>
+
+  <h2 id="emummc"><i>06</i>Créer l'emuMMC</h2>
+  <p>L'emuMMC est une copie de la console sur la carte SD : tu modifies la copie, la console d'origine (sysMMC) reste propre.</p>
+  <ol>
+    <li>Hekate &gt; <b>emuMMC &gt; Create emuMMC &gt; SD Partition</b> (plus fiable que « SD File »).</li>
+    <li>Dans Hekate &gt; <b>Launch</b>, choisis <b>Atmosphere (emuMMC)</b>. Le menu de départ posé par HomeNX+ propose aussi la sysMMC et le mode stock.</li>
+  </ol>
+
+  <h2 id="demarrage"><i>07</i>Premier démarrage</h2>
+  <ul>
+    <li>Le menu homebrew s'ouvre depuis l'Album (ou en lançant un jeu en maintenant <kbd>R</kbd>, ce qui donne plus de mémoire aux applis).</li>
+    <li>Les overlays (Status Monitor, sys-clk, QuickNTP) : <kbd>L</kbd> + <kbd>Bas</kbd> + <kbd>Stick droit</kbd> en jeu (Ultrahand).</li>
+    <li>Les modules en arrière-plan s'allument dans Ultrahand &gt; <b>Sysmodules</b> : n'active que ce dont tu te sers.</li>
+  </ul>
+
+  <h2 id="heure"><i>08</i>L'heure et Internet</h2>
+  <p>La protection réseau bloque les serveurs Nintendo dans l'emuMMC. Effet secondaire : <b>l'heure ne se règle plus seule</b>. Une heure fausse (par exemple en 2046) casse toutes les connexions sécurisées : mises à jour, boutiques, applis en ligne.</p>
+  <p>Solution : overlay <b>QuickNTP</b> (<kbd>L</kbd> + <kbd>Bas</kbd> + <kbd>Stick droit</kbd> &gt; QuickNTP &gt; Sync), ou Paramètres &gt; Console &gt; Date et heure.</p>
+
+  <h2 id="maj"><i>09</i>Mettre à jour</h2>
+  <ul>
+    <li><code>MAJ.bat</code> relit la liste installée sur la carte (<code>config/homenxplus/selection.json</code>) et met à jour Hekate, Atmosphère et les applis. Tes réglages (<code>hekate_ipl.ini</code>, <code>atmosphere/config</code>, emuMMC) ne sont jamais écrasés.</li>
+    <li>Firmware de la console : attends qu'Atmosphère annonce le support de la nouvelle version, mets d'abord à jour Atmosphère et Hekate, puis seulement la console.</li>
+  </ul>
+
+  <h2 id="depannage"><i>10</i>Dépannage</h2>
+  <p>Les rapports de plantage sont dans <code>atmosphere/crash_reports</code> ; <code>VERIFIER.bat</code> les lit et les explique.</p>
+  <table>
+    <tr><th>Symptôme</th><th>Cause probable et solution</th></tr>
+    <tr><td>2347-0003 (Forwarder)</td><td>L'icône de raccourci (forwarder) ne trouve plus son fichier <code>.nro</code> (appli déplacée ou renommée), ou le forwarder a été créé avec un vieil outil. Remets le .nro à son ancien chemin, ou supprime le forwarder et recrée-le avec <b>sphaira</b>.</td></tr>
+    <tr><td>2168-0001 / 2168-0002 (hbloader)</td><td>Un homebrew lancé en mode appli a planté (erreur mémoire). Mets l'appli à jour ; si plusieurs jeux plantent, coupe les modules un par un (SaltyNX en premier), puis teste sans mods.</td></tr>
+    <tr><td>Écran noir au démarrage</td><td>Menu HOME remplacé ou module incompatible. Depuis le PC : renomme <code>atmosphere/contents/0100000000001000/exefs.nsp</code> en <code>exefs.nsp.disabled</code>, puis enlève les <code>boot2.flag</code> récents.</td></tr>
+    <tr><td>Mises à jour, boutiques ou applis en ligne en échec</td><td>Heure fausse : voir <a href="#heure">L'heure et Internet</a>. Sinon, peu de place : garde 10 % de libre.</td></tr>
+    <tr><td>Console lente, menus qui rament</td><td>Carte presque pleine, carte lente ou trop de modules en arrière-plan. <code>VERIFIER.bat</code> te le dit.</td></tr>
+    <tr><td>Un jeu moddé plante</td><td>Désactive le mod (renomme son dossier <code>romfs</code> ou <code>exefs</code>), relance, puis remets les mods un par un.</td></tr>
+  </table>
+
+  <h2 id="linux"><i>11</i>Linux (optionnel)</h2>
+  <p>Switchroot propose Ubuntu (L4T) en double démarrage depuis Hekate. Il demande une partition dédiée sur la carte : fais-le après tout le reste, en suivant le guide officiel de switchroot.org.</p>
+
+  <footer>HomeNX+ ne fournit ni firmware, ni clés, ni jeux. Ce guide sert à utiliser des logiciels libres sur ta propre console. <a href="../index.html">Retour à l'accueil</a></footer>
+</div>
+</body>
+</html>

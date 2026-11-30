@@ -11,6 +11,7 @@ param(
     [string]$Liste = '',
     [string[]]$Ids = @(),
     [string]$Lecteur = '',
+    [string]$Cible = '',          # dossier à la place d'une carte (tests, ou carte préparée sur le PC)
     [switch]$MettreAJour,
     [switch]$Demarrage,
     [switch]$Simulation
@@ -34,13 +35,14 @@ $Ids = @($Ids | Where-Object { $parId.ContainsKey($_) })
 if (($Ids | Where-Object { $parId[$_].cat -eq 'enjeu' }) -and ($Ids -notcontains 'ovlloader')) { $Ids = @('ovlloader') + $Ids }
 
 # --- la carte
-if (-not $Lecteur) {
+if ($Cible) { $Lecteur = '' }
+elseif (-not $Lecteur) {
     $v = Get-Volume | Where-Object { $_.FileSystemLabel -eq 'SWITCH SD' -and $_.DriveLetter } | Select-Object -First 1
     if (-not $v) { $v = Get-Volume | Where-Object { $_.DriveType -eq 'Removable' -and $_.DriveLetter -and (Test-Path "$($_.DriveLetter):\atmosphere") } | Select-Object -First 1 }
     if (-not $v) { Write-Host "Carte SD de la Switch introuvable (dossier atmosphere absent)." -ForegroundColor Red; exit 1 }
     $Lecteur = $v.DriveLetter
 }
-$sd = "$($Lecteur.TrimEnd(':')):"
+$sd = if ($Cible) { (Resolve-Path $Cible).Path.TrimEnd('\') } else { "$($Lecteur.TrimEnd(':')):" }
 if (-not (Test-Path "$sd\atmosphere")) { Write-Host "$sd n'est pas une carte de Switch (pas de dossier atmosphere)." -ForegroundColor Red; exit 1 }
 $homeAvant = (Get-FileHash "$sd\atmosphere\contents\0100000000001000\exefs.nsp" -ErrorAction SilentlyContinue).Hash
 Write-Host "Carte : $sd ; $($Ids.Count) appli(s) : $($Ids -join ', ')" -ForegroundColor Cyan
@@ -61,6 +63,8 @@ function Test-Autorise([string]$rel) {
     if ($r -match '^config/[^/]+/') { return $r -notmatch '^config/(sys-patch|homenxplus/api_key)' }
     if ($r -match '^config/[^/]+\.(ini|json|txt)$') { return $true }   # réglage posé directement dans config/
     if ($r -match '^atmosphere/contents/[0-9A-Fa-f]{16}/') { return $true }
+    # petits patchs d'applis (ex. volume d'Ultrahand) ; jamais de patch de signature ni de patch système
+    if ($r -match '^atmosphere/exefs_patches/[^/]+/[^/]+\.ips$') { return $r -notmatch '^atmosphere/exefs_patches/(es_|nfim|fs_|loader|ldr|sig)' }
     return $false
 }
 
@@ -115,9 +119,12 @@ foreach ($id in $Ids) {
                     [IO.Compression.ZipFile]::ExtractToDirectory($f, $x)
                     # racine de la carte : directe, sous un seul dossier (sdout/…), ou appli « à plat »
                     $base = $x
-                    $tops = @(Get-ChildItem $x -Force)
                     $carte = { param($d) @(Get-ChildItem $d -Directory -Force | Where-Object { $_.Name -in 'switch', 'atmosphere', 'config' }).Count -gt 0 }
-                    if (-not (& $carte $x) -and $tops.Count -eq 1 -and $tops[0].PSIsContainer -and (& $carte $tops[0].FullName)) { $base = $tops[0].FullName }
+                    if (-not (& $carte $x)) {
+                        # racine de carte rangée un ou deux niveaux plus bas (sdout/, nx2/, nom-1.0/…)
+                        $sous = @(Get-ChildItem $x -Directory -Recurse -Depth 1 -Force | Where-Object { & $carte $_.FullName } | Sort-Object { $_.FullName.Length })
+                        if ($sous) { $base = $sous[0].FullName }
+                    }
                     if (& $carte $base) {
                         foreach ($g in Get-ChildItem $base -Recurse -File -Force) { Copier-Fichier $g.FullName $g.FullName.Substring($base.Length + 1) $id }
                     } else {
@@ -141,7 +148,7 @@ if (-not $Simulation) {
     New-Item -ItemType Directory -Force "$sd\config\homenxplus" | Out-Null
     ($etat | ConvertTo-Json) | Set-Content -Encoding UTF8 $etatFichier
     if ($total) { Add-Content -Encoding UTF8 "$sd\VERSIONS.txt" ((Get-Date -Format 'yyyy-MM-dd HH:mm') + " : boutique HomeNX+ : $($Ids -join ', ') ($total fichier(s))") }
-    Write-VolumeCache $Lecteur.TrimEnd(':') -ErrorAction SilentlyContinue
+    if ($Lecteur) { Write-VolumeCache $Lecteur.TrimEnd(':') -ErrorAction SilentlyContinue }
 }
 Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
 Write-Host ''
