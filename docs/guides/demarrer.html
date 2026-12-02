@@ -32,6 +32,13 @@ td:first-child { white-space:nowrap; font-family:var(--mono); font-size:13.5px; 
 ol li, ul li { margin:4px 0; }
 footer { color:var(--muted); font-size:13px; border-top:1px solid var(--line); margin-top:48px; padding-top:14px; }
 </style>
+<!-- pwa:debut -->
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0b0d12">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HomeNX+">
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})});</script>
+<!-- pwa:fin -->
 </head>
 <body>
 <div class="wrap">

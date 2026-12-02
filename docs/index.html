@@ -49,6 +49,13 @@ h2 { font: 600 18px var(--display); margin: 0; }
 footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
 @media (prefers-reduced-motion: reduce) { a.tile { transition: none; } a.tile:hover { transform: none; } }
 </style>
+<!-- pwa:debut -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0d12">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HomeNX+">
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})});</script>
+<!-- pwa:fin -->
 </head>
 <body>
 <div class="wrap">
@@ -61,6 +68,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   <nav class="tiles" aria-label="Documents">
     <a class="tile" href="installateur.html"><i>Commencer ici</i><b>Installateur « liste de courses »</b><span>Coche la base et tes applis, télécharge selection.json, lance INSTALLER.bat.</span></a>
     <a class="tile" href="guides/demarrer.html"><i>De A à Z</i><b>Démarrer de zéro</b><span>Matériel, compatibilité, carte SD, sauvegarde NAND, emuMMC, heure, mises à jour, dépannage.</span></a>
+    <a class="tile" href="https://kerobero0311.github.io/homebrew-station/"><i>Projet lié</i><b>Homebrew Station</b><span>Avant HomeNX+ : hacker sa Switch (et sa 3DS, DS, Wii) pas à pas, avec 75 outils à jour.</span></a>
     <a class="tile" href="guides/start-en.html"><i>English</i><b>Start from scratch</b><span>The same guide in English, step by step.</span></a>
     <a class="tile" href="tableau_de_bord.html"><i>VERIFIER.bat</i><b>Santé de la carte SD</b><span>Dépose le rapport : problèmes, plantages expliqués, conseils.</span></a>
     <a class="tile" href="guide.html"><i>Mode d'emploi</i><b>Guide du menu HomeNX+</b><span>Menu HOME, médias, overlays, tout sans PC, Linux, secours, touches.</span></a>
@@ -79,7 +87,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
     </div>
   </section>
 
-  <footer>HomeNX+ est un logiciel libre (GPL-3.0), d'après HomeNX (ad3333m) et SwitchU (PoloNX). Chaque appli appartient à ses auteurs (voir les <a href="credits.html" style="color:var(--teal)">crédits et remerciements</a>). Aucune clé, aucun firmware, aucun jeu ni patch de signature n'est fourni. <a href="https://github.com/kerobero0311/HomeNXPlus" style="color:var(--teal)">Code source sur GitHub</a></footer>
+  <footer>HomeNX+ est un logiciel libre (GPL-3.0), d'après HomeNX (ad3333m) et SwitchU (PoloNX). Chaque appli appartient à ses auteurs (voir les <a href="credits.html" style="color:var(--teal)">crédits et remerciements</a>). Aucune clé, aucun firmware, aucun jeu ni patch de signature n'est fourni. Guides pour toutes les consoles : <a href="https://kerobero0311.github.io/homebrew-station/" style="color:var(--teal)">Homebrew Station</a>. <a href="https://github.com/kerobero0311/HomeNXPlus" style="color:var(--teal)">Code source sur GitHub</a></footer>
 </div>
 </body>
 </html>

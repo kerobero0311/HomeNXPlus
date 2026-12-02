@@ -41,6 +41,13 @@ ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
 a { color: var(--red); }
 @media print { :root { --bg: #fff; --paper: #fff; color-scheme: light } body { padding: 0 } .doc { border: 0; padding: 0 } @page { size: A4 landscape; margin: 12mm } }
 </style>
+<!-- pwa:debut -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0d12">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HomeNX+">
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})});</script>
+<!-- pwa:fin -->
 </head>
 <body>
 <div class="doc">
