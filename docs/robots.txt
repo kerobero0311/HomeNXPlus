@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kerobero0311.github.io/HomeNXPlus/sitemap.xml
